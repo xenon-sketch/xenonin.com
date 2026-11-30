@@ -1,15 +1,15 @@
 /* Xenon Industries site script */
 
 /* ---- Stock + order buttons: edit here when stock changes ----
-   status: "buy"      -> "Buy now" button, opens the order form (cash on delivery)
+   status: "buy"      -> "Order now" button, opens the order form (cash on delivery)
    status: "preorder" -> "Pre-order" button, opens the same order form
    status: "soon"     -> "Coming soon" + a "Get notified" link to Instagram       */
 const NOTIFY_URL = "https://www.instagram.com/xenon.industries";
 // Each PikoBot has its own order form link (taken from the old site)
 const PRODUCTS = {
-  classic: { status: "preorder", formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfCW9DRiWOvLXy0NVFJLAx4bVV4eMl2Oq83eg4WDIAkjex2NQ/viewform?usp=pp_url&entry.550752312=PikoBot+Classic&entry.1019478409=Cash+on+Delivery" },
-  bruno:   { status: "preorder", formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfCW9DRiWOvLXy0NVFJLAx4bVV4eMl2Oq83eg4WDIAkjex2NQ/viewform?usp=pp_url&entry.550752312=PikoBot+Transparent+(Limited+Version)&entry.1019478409=Cash+on+Delivery" },
-  bw:      { status: "preorder", formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfCW9DRiWOvLXy0NVFJLAx4bVV4eMl2Oq83eg4WDIAkjex2NQ/viewform?usp=pp_url&entry.550752312=PikoBot+Black+%26+White&entry.1019478409=Cash+on+Delivery" },
+  classic: { status: "buy", formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfCW9DRiWOvLXy0NVFJLAx4bVV4eMl2Oq83eg4WDIAkjex2NQ/viewform?usp=pp_url&entry.550752312=PikoBot+Classic&entry.1019478409=Cash+on+Delivery" },
+  bruno:   { status: "buy", formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfCW9DRiWOvLXy0NVFJLAx4bVV4eMl2Oq83eg4WDIAkjex2NQ/viewform?usp=pp_url&entry.550752312=PikoBot+Transparent+(Limited+Version)&entry.1019478409=Cash+on+Delivery" },
+  bw:      { status: "buy", formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfCW9DRiWOvLXy0NVFJLAx4bVV4eMl2Oq83eg4WDIAkjex2NQ/viewform?usp=pp_url&entry.550752312=PikoBot+Black+%26+White&entry.1019478409=Cash+on+Delivery" },
   tofubot: { status: "soon" },
   zenlamp: { status: "soon" },
   clock:   { status: "soon" },
@@ -20,7 +20,7 @@ document.querySelectorAll("[data-action]").forEach((slot) => {
   if (!p) return;
   const style = slot.dataset.style || "btn--ink";
   if (p.status === "buy") {
-    slot.innerHTML = `<a class="btn ${style}" href="${p.formUrl}" target="_blank" rel="noopener">Buy now</a><span class="stock">In stock, cash on delivery</span>`;
+    slot.innerHTML = `<a class="btn ${style}" href="${p.formUrl}" target="_blank" rel="noopener">Order now</a><span class="stock">In stock, cash on delivery</span>`;
   } else if (p.status === "preorder") {
     slot.innerHTML = `<a class="btn ${style}" href="${p.formUrl}" target="_blank" rel="noopener">Pre-order</a><span class="stock stock--out">Pre-order now, delivered in 15–20 days</span>`;
   } else {
@@ -30,7 +30,7 @@ document.querySelectorAll("[data-action]").forEach((slot) => {
 
 document.querySelectorAll("[data-pill]").forEach((el) => {
   const p = PRODUCTS[el.dataset.pill];
-  if (p) el.textContent = { buy: "In stock", preorder: "Pre-order", soon: "Soon" }[p.status];
+  if (p) el.textContent = { buy: "Order now", preorder: "Pre-order", soon: "Soon" }[p.status];
 });
 
 /* ---- Nav ---- */
@@ -157,7 +157,7 @@ if (payCalc) {
     const total = PRICE + FEES[area];
     document.getElementById("payDelivery").textContent = fmt(FEES[area]);
     document.getElementById("payTotal").textContent = fmt(total);
-    const msg = `Hi Xenon, I paid ${fmt(total)} with Bangla QR for a ${shell} pre-order (delivery ${area} Dhaka).\nName: \nOrder phone: \nTrxID: \nScreenshot attached.`;
+    const msg = `Hi Xenon, I paid ${fmt(total)} with Bangla QR for a ${shell} order (delivery ${area} Dhaka).\nName: \nOrder phone: \nTrxID: \nScreenshot attached.`;
     document.getElementById("payWhatsApp").href = "https://wa.me/8801410975319?text=" + encodeURIComponent(msg);
   };
   payCalc.addEventListener("change", update);
