@@ -145,3 +145,21 @@ if (!reduceMotion && "IntersectionObserver" in window) {
   }, { threshold: 0.5 });
   reels.forEach((v) => io.observe(v));
 }
+
+/* ---- Pay early: total + WhatsApp proof message ---- */
+const payCalc = document.querySelector(".pay__calc");
+if (payCalc) {
+  const PRICE = 1850, FEES = { inside: 50, outside: 100 };
+  const fmt = (n) => "৳" + n.toLocaleString("en-US");
+  const update = () => {
+    const shell = payCalc.querySelector('input[name="payShell"]:checked').value;
+    const area = payCalc.querySelector('input[name="payArea"]:checked').value;
+    const total = PRICE + FEES[area];
+    document.getElementById("payDelivery").textContent = fmt(FEES[area]);
+    document.getElementById("payTotal").textContent = fmt(total);
+    const msg = `Hi Xenon, I paid ${fmt(total)} with Bangla QR for a ${shell} pre-order (delivery ${area} Dhaka).\nName: \nOrder phone: \nTrxID: \nScreenshot attached.`;
+    document.getElementById("payWhatsApp").href = "https://wa.me/8801410975319?text=" + encodeURIComponent(msg);
+  };
+  payCalc.addEventListener("change", update);
+  update();
+}

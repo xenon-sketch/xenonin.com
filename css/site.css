@@ -603,3 +603,51 @@ a.contact-card--main:hover { background: #2B2823; }
   .footer h3 { font-size: 13px; margin-bottom: 10px; }
   .footer__legal { font-size: 12px; margin-top: 16px; }
 }
+
+/* ---------- pay early (Bangla QR) ---------- */
+.pay-wrap { background: var(--pla); }
+.pay { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); grid-template-areas: "qr calc" "qr steps" "qr wa"; gap: 24px clamp(28px, 5vw, 64px); align-items: start; }
+.pay__qr { grid-area: qr; background: #fff; border-radius: 28px; padding: 26px; box-shadow: 0 0 0 2px var(--ink); text-align: center; }
+.pay__qr img { width: 100%; height: auto; image-rendering: pixelated; display: block; }
+.pay__to { display: grid; gap: 2px; margin-top: 14px; }
+.pay__to strong { font-family: var(--display); font-variation-settings: "wdth" 112; font-weight: 800; font-size: 22px; }
+.pay__to span { font-weight: 700; letter-spacing: .04em; }
+.pay__qr p { margin: 14px 0 0; font-size: 14px; color: var(--ink-soft); }
+.pay__calc { grid-area: calc; display: grid; gap: 16px; }
+.seg { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.seg legend { font-weight: 700; font-size: 14px; margin-bottom: 8px; padding: 0; }
+.seg label { position: relative; }
+.seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg span { display: inline-block; padding: 10px 16px; border-radius: 999px; border: 2px solid var(--ink); font-weight: 600; font-size: 15px; }
+.seg input:checked + span { background: var(--ink); color: var(--pla); }
+.seg input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: 2px; }
+.bill { margin: 4px 0 0; border-top: 2px solid var(--ink); max-width: 460px; }
+.bill div { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.bill dt { color: var(--ink-soft); }
+.bill dd { margin: 0; font-weight: 700; }
+.bill__total { border-bottom: 0 !important; }
+.bill__total dt { color: var(--ink); font-weight: 700; align-self: center; }
+.bill__total dd { font-family: var(--display); font-variation-settings: "wdth" 125; font-weight: 800; font-size: 34px; color: var(--orange-deep); }
+.pay__note { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.pay__steps { grid-area: steps; list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; counter-reset: pay; }
+.pay__steps li { background: #ECE9E4; border-radius: 20px; padding: 20px; }
+.pay__steps li::before { counter-increment: pay; content: counter(pay); display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--orange); color: var(--ink); font-weight: 800; margin-bottom: 10px; }
+.pay__steps h3 { margin: 0 0 4px; font-size: 18px; }
+.pay__steps p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+.pay__wa { grid-area: wa; justify-self: start; }
+
+@media (max-width: 960px) {
+  .pay { grid-template-columns: 1fr; grid-template-areas: "qr" "calc" "steps" "wa"; }
+  .pay__qr { max-width: 340px; justify-self: center; width: 100%; }
+}
+@media (max-width: 600px) {
+  .pay__qr { padding: 18px; border-radius: 22px; max-width: 280px; }
+  .pay__to strong { font-size: 19px; }
+  .pay__steps { grid-template-columns: 1fr; gap: 10px; }
+  .pay__steps li { padding: 16px; }
+  .pay__steps h3 { font-size: 16px; }
+  .pay__steps p { font-size: 14px; }
+  .seg span { padding: 8px 13px; font-size: 14px; }
+  .bill__total dd { font-size: 28px; }
+  .pay__wa { justify-self: stretch; justify-content: center; }
+}

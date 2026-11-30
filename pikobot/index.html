@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&amp;family=Silkscreen&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/site.css?v=0a525f1f" />
+<link rel="stylesheet" href="../css/site.css?v=8da4a164" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "PikoBot", "description": "A palm-sized desk robot that shows expressions, short messages and runs a Pomodoro focus timer. Designed and built in Bangladesh.", "brand": {"@type": "Brand", "name": "Xenon Industries"}, "image": ["https://xenonin.com/assets/brand/og.jpg", "https://xenonin.com/assets/web/piko-classic.webp"], "award": "Bangladesh ICT & Innovation Awards 2026", "color": "Orange, Tan, Black & White", "offers": {"@type": "Offer", "price": "1850", "priceCurrency": "BDT", "availability": "https://schema.org/PreOrder", "url": "https://xenonin.com/pikobot/", "seller": {"@type": "Organization", "name": "Xenon Industries"}, "shippingDetails": [{"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "50", "currency": "BDT"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "BD", "addressRegion": "Dhaka"}}, {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "100", "currency": "BDT"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "BD"}}]}}</script>
 </head>
 <body>
@@ -184,6 +184,53 @@
     </div>
   </section>
 
+  <section class="section pay-wrap" id="pay" aria-labelledby="payTitle">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 class="display h2" id="payTitle">pay early,<br />get it first</h2>
+        <p class="lede">Cash on delivery is always fine. If you'd like priority, pay now with Bangla QR and your PikoBot is packed and shipped before cash-on-delivery orders.</p>
+      </div>
+      <div class="pay">
+        <div class="pay__qr">
+          <img src="../assets/brand/bangla-qr.svg" alt="Bangla QR code for paying Xenon Industries" width="61" height="61" />
+          <div class="pay__to">
+            <strong>Xenon Industries</strong>
+            <span>01410-975319</span>
+          </div>
+          <p>Scan with any bank or mobile wallet app that supports Bangla QR, then type in the total.</p>
+        </div>
+
+        <div class="pay__calc">
+          <fieldset class="seg">
+            <legend>Shell</legend>
+            <label><input type="radio" name="payShell" value="PikoBot Classic" checked /><span>Classic</span></label>
+            <label><input type="radio" name="payShell" value="PikoBot Bruno" /><span>Bruno</span></label>
+            <label><input type="radio" name="payShell" value="PikoBot B&amp;W" /><span>B&amp;W</span></label>
+          </fieldset>
+          <fieldset class="seg">
+            <legend>Delivery</legend>
+            <label><input type="radio" name="payArea" value="inside" checked /><span>Inside Dhaka</span></label>
+            <label><input type="radio" name="payArea" value="outside" /><span>Outside Dhaka</span></label>
+          </fieldset>
+          <dl class="bill">
+            <div><dt>PikoBot</dt><dd>৳1,850</dd></div>
+            <div><dt>Delivery</dt><dd id="payDelivery">৳50</dd></div>
+            <div class="bill__total"><dt>Pay exactly</dt><dd id="payTotal">৳1,900</dd></div>
+          </dl>
+          <p class="pay__note">Ordering more than one? Message us on WhatsApp for the total.</p>
+        </div>
+
+        <ol class="pay__steps">
+          <li><h3>Place your pre-order</h3><p>Fill in the order form with the Pre-order button above, so we have your name, phone and address.</p></li>
+          <li><h3>Scan and pay the exact total</h3><p>If your app has a reference or note field, write the phone number you ordered with.</p></li>
+          <li><h3>Send us the proof</h3><p>On WhatsApp, send your payment screenshot with the Transaction ID (TrxID), your name and your order phone number.</p></li>
+          <li><h3>We confirm</h3><p>We match your payment to your order and confirm on WhatsApp. No message within 24 hours? Send us a reminder.</p></li>
+        </ol>
+        <a class="btn btn--ink pay__wa" id="payWhatsApp" href="https://wa.me/8801410975319" target="_blank" rel="noopener">Send payment proof on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
   <section class="section box-wrap" id="box" aria-labelledby="boxTitle">
     <div class="wrap reel-layout reel-layout--flip">
       <div class="reel">
@@ -256,6 +303,10 @@
           <p>You pick one, free: kitty ears, rabbit ears or headphones. Tell us your choice when you order.</p>
         </details>
         <details>
+          <summary>Can I pay before delivery?</summary>
+          <p>Yes. Pay with Bangla QR and your order gets priority. <a href="#pay">See how to pay early</a>. Cash on delivery is still available.</p>
+        </details>
+        <details>
           <summary>How much is delivery?</summary>
           <p>৳50 inside Dhaka and ৳100 outside Dhaka. You pay it together with PikoBot when he arrives.</p>
         </details>
@@ -320,6 +371,6 @@
   </div>
 </footer>
 
-<script src="../js/site.js?v=afa73c29" defer></script>
+<script src="../js/site.js?v=9f81cbb4" defer></script>
 </body>
 </html>
