@@ -660,7 +660,7 @@ a.contact-card--main:hover { background: #2B2823; }
 }
 
 /* PikoBot hero: product name as the title */
-.hero__name { display: block; text-transform: none; }
+.hero__name { display: block; text-transform: lowercase; }
 
 /* ---------- TofuBot teaser ---------- */
 .tb-hero { padding: clamp(40px, 6vw, 88px) 0 clamp(56px, 7vw, 104px); }
