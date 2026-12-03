@@ -658,3 +658,6 @@ a.contact-card--main:hover { background: #2B2823; }
   .hero__title--desk { display: none; }
   .hero__title--mob { display: block; text-transform: none; }
 }
+
+/* PikoBot hero: product name as the title */
+.hero__name { display: block; text-transform: none; }
