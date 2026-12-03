@@ -165,7 +165,7 @@ if (payCalc) {
 }
 
 /* ---- TofuBot countdown: set the launch time here, e.g. "2027-01-15T20:00:00+06:00". Empty = shows "--" ---- */
-const TOFUBOT_LAUNCH = "";
+const TOFUBOT_LAUNCH = "2026-12-20T00:00:00+06:00";
 const cd = document.getElementById("countdown");
 if (cd && TOFUBOT_LAUNCH) {
   const end = new Date(TOFUBOT_LAUNCH).getTime();
