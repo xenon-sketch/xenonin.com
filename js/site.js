@@ -146,24 +146,20 @@ if (!reduceMotion && "IntersectionObserver" in window) {
   reels.forEach((v) => io.observe(v));
 }
 
-/* ---- Pay early: total + WhatsApp proof message ---- */
+/* ---- Pay early: total + WhatsApp proof message (free delivery) ---- */
 const payCalc = document.querySelector(".pay__calc");
 if (payCalc) {
-  const PRICE = 1850, FEES = { inside: 50, outside: 100 };
+  const PRICE = 1900;
   const fmt = (n) => "৳" + n.toLocaleString("en-US");
   const update = () => {
     const shell = payCalc.querySelector('input[name="payShell"]:checked').value;
-    const area = payCalc.querySelector('input[name="payArea"]:checked').value;
-    const total = PRICE + FEES[area];
-    document.getElementById("payDelivery").textContent = fmt(FEES[area]);
-    document.getElementById("payTotal").textContent = fmt(total);
-    const msg = `Hi Xenon, I paid ${fmt(total)} with Bangla QR for a ${shell} order (delivery ${area} Dhaka).\nName: \nOrder phone: \nTrxID: \nScreenshot attached.`;
+    document.getElementById("payTotal").textContent = fmt(PRICE);
+    const msg = `Hi Xenon, I paid ${fmt(PRICE)} with Bangla QR for a ${shell} order (free delivery).\nName: \nOrder phone: \nAddress: \nTrxID: \nScreenshot attached.`;
     document.getElementById("payWhatsApp").href = "https://wa.me/8801410975319?text=" + encodeURIComponent(msg);
   };
   payCalc.addEventListener("change", update);
   update();
 }
-
 /* ---- TofuBot countdown: set the launch time here, e.g. "2027-01-15T20:00:00+06:00". Empty = shows "--" ---- */
 const TOFUBOT_LAUNCH = "2026-12-20T00:00:00+06:00";
 const cd = document.getElementById("countdown");
