@@ -163,3 +163,19 @@ if (payCalc) {
   payCalc.addEventListener("change", update);
   update();
 }
+
+/* ---- TofuBot countdown: set the launch time here, e.g. "2027-01-15T20:00:00+06:00". Empty = shows "--" ---- */
+const TOFUBOT_LAUNCH = "";
+const cd = document.getElementById("countdown");
+if (cd && TOFUBOT_LAUNCH) {
+  const end = new Date(TOFUBOT_LAUNCH).getTime();
+  const pad = (n) => String(n).padStart(2, "0");
+  const tick = () => {
+    const left = Math.max(0, end - Date.now());
+    const s = Math.floor(left / 1000);
+    const v = { d: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: s % 60 };
+    cd.querySelectorAll("[data-cd]").forEach((el) => { el.textContent = pad(v[el.dataset.cd]); });
+    if (left > 0) setTimeout(tick, 1000);
+  };
+  tick();
+}

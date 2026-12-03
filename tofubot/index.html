@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>TofuBot is coming soon | Xenon Industries</title>
-<meta name="description" content="A white desk robot with an animated face and clock faces, controlled from your phone. Photos and price are on the way." />
+<title>TofuBot is coming | Xenon Industries</title>
+<meta name="description" content="Something new from the makers of PikoBot. Get notified when TofuBot drops." />
 <meta name="theme-color" content="#EEF1F2" />
 <link rel="canonical" href="https://xenonin.com/tofubot/" />
 <meta property="og:type" content="website" />
@@ -12,8 +12,8 @@
 <meta property="og:url" content="https://xenonin.com/tofubot/" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta property="og:title" content="TofuBot is coming soon | Xenon Industries" />
-<meta property="og:description" content="A white desk robot with an animated face and clock faces, controlled from your phone. Photos and price are on the way." />
+<meta property="og:title" content="TofuBot is coming | Xenon Industries" />
+<meta property="og:description" content="Something new from the makers of PikoBot. Get notified when TofuBot drops." />
 <meta property="og:image" content="https://xenonin.com/assets/brand/og.jpg" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&amp;family=Silkscreen&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/site.css?v=37f08081" />
+<link rel="stylesheet" href="../css/site.css?v=69aa8f51" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -48,19 +48,45 @@
 </header>
 
 <main id="main">
-  <section class="hero soon" style="--hero-bg:#EEF1F2;--hero-fg:var(--ink)" aria-labelledby="heroTitle">
-    <div class="wrap soon__grid">
+  <section class="hero tb-hero" style="--hero-bg:#EEF1F2;--hero-fg:var(--ink)" aria-labelledby="heroTitle">
+    <div class="wrap tb-hero__grid">
       <div>
-        <h1 class="display soon__title" id="heroTitle">tofubot</h1>
-        <p>A white desk robot with an animated face and clock faces, controlled from your phone. Photos and price are on the way.</p>
-        <div class="bot__action" style="margin:0" data-action="tofubot" data-style="btn--ink"></div>
-        <p style="margin:26px 0 0"><a class="btn btn--ghost" href="gift/">Send to a TofuBot</a></p>
+        <h1 class="display soon__title" id="heroTitle">TofuBot</h1>
+        <div class="countdown" id="countdown" aria-label="Time until launch">
+          <div><strong data-cd="d">--</strong><span>days</span></div>
+          <div><strong data-cd="h">--</strong><span>hours</span></div>
+          <div><strong data-cd="m">--</strong><span>minutes</span></div>
+          <div><strong data-cd="s">--</strong><span>seconds</span></div>
+        </div>
+        <div class="feature__cta">
+          <a class="btn btn--ink" href="#notify">Get notified</a>
+          <a class="btn btn--ghost" href="gift/">Send to a TofuBot</a>
+        </div>
       </div>
-      <div class="soon__art"><svg viewBox="0 0 200 200" aria-hidden="true"><g stroke="#1C1A17" stroke-width="5" stroke-linejoin="round">
-<rect x="46" y="36" width="108" height="104" rx="20" fill="#FFFFFF"/>
-<rect x="62" y="52" width="76" height="62" rx="9" fill="#0A0A0A" stroke="none"/>
-<path d="M68 140h64l10 26H58z" fill="#FFFFFF"/></g>
-<rect x="80" y="70" width="13" height="22" rx="5" fill="#EAF3FF"/><rect x="107" y="70" width="13" height="22" rx="5" fill="#EAF3FF"/></svg></div>
+      <div class="tb-device" aria-hidden="true">
+        <div class="tb-device__body">
+          <div class="tb-device__screen"><span class="tb-eye"></span><span class="tb-eye"></span></div>
+        </div>
+        <div class="tb-device__stand"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-ink" aria-label="Coming soon" style="padding:clamp(40px,5vw,64px) 0">
+    <div class="wrap tb-locked">
+      <div><span class="screen-tag">? ? ?</span></div>
+      <div><span class="screen-tag">? ? ?</span></div>
+      <div><span class="screen-tag">? ? ?</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="notify" aria-labelledby="notifyTitle">
+    <div class="wrap tb-notify">
+      <h2 class="display h2" id="notifyTitle">be first<br />in line.</h2>
+      <div class="tb-notify__links">
+        <a class="contact-card" href="https://wa.me/8801410975319?text=TofuBot" target="_blank" rel="noopener"><span class="contact-card__label">WhatsApp</span><span class="contact-card__value contact-card__value--sm">01410-975319</span></a>
+        <a class="contact-card" href="https://www.instagram.com/xenon.industries" target="_blank" rel="noopener"><span class="contact-card__label">Instagram</span><span class="contact-card__value contact-card__value--sm">@xenon.industries</span></a>
+      </div>
     </div>
   </section>
 </main>
@@ -108,6 +134,6 @@
   </div>
 </footer>
 
-<script src="../js/site.js?v=de0adf1b" defer></script>
+<script src="../js/site.js?v=1bf599df" defer></script>
 </body>
 </html>

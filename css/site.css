@@ -661,3 +661,28 @@ a.contact-card--main:hover { background: #2B2823; }
 
 /* PikoBot hero: product name as the title */
 .hero__name { display: block; text-transform: none; }
+
+/* ---------- TofuBot teaser ---------- */
+.tb-hero { padding: clamp(40px, 6vw, 88px) 0 clamp(56px, 7vw, 104px); }
+.tb-hero__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+.countdown { display: flex; flex-wrap: wrap; gap: 10px; margin: clamp(24px, 3vw, 36px) 0 clamp(26px, 3vw, 36px); }
+.countdown div { background: #fff; border-radius: 16px; padding: 14px 18px; min-width: 78px; text-align: center; box-shadow: 0 0 0 1px #DDE2E4; }
+.countdown strong { display: block; font-family: var(--pixel); font-weight: 400; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.1; }
+.countdown span { font-size: 13px; color: #5C6266; }
+.tb-device { aspect-ratio: 1; border-radius: 32px; background: radial-gradient(circle at 50% 42%, #FFFFFF 0, #E2E7EA 65%); display: grid; place-content: center; justify-items: center; }
+.tb-device__body { width: clamp(150px, 18vw, 250px); aspect-ratio: 25 / 23; border-radius: 13%; background: #fff; box-shadow: 0 30px 60px rgba(28,26,23,.14), inset 0 -6px 0 #EEF1F2; display: grid; place-items: center; filter: blur(1.5px); }
+.tb-device__screen { width: 72%; height: 65%; border-radius: 10%; background: #0A0A0A; display: flex; gap: 18%; align-items: center; justify-content: center; }
+.tb-eye { width: 15%; height: 24%; border-radius: 22%; background: var(--oled); box-shadow: 0 0 14px rgba(234,243,255,.7); animation: tbBlink 4.5s infinite; }
+@keyframes tbBlink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+.tb-device__stand { width: clamp(90px, 11vw, 150px); height: clamp(18px, 2vw, 30px); background: #fff; border-radius: 0 0 12px 12px; box-shadow: 0 14px 30px rgba(28,26,23,.1); filter: blur(1.5px); }
+.tb-locked { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.tb-locked div { border-top: 2px solid #3A3630; padding-top: 22px; min-height: 60px; }
+.tb-notify { display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center; justify-content: space-between; }
+.tb-notify__links { flex: 0 1 460px; display: grid; gap: 12px; min-width: 0; }
+.tb-notify .contact-card { min-height: 0; }
+@media (max-width: 760px) {
+  .tb-hero__grid { grid-template-columns: 1fr; }
+  .tb-device { max-width: 320px; width: 100%; justify-self: center; }
+  .tb-locked { grid-template-columns: 1fr; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .tb-eye { animation: none; } }
