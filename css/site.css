@@ -651,3 +651,10 @@ a.contact-card--main:hover { background: #2B2823; }
   .bill__total dd { font-size: 28px; }
   .pay__wa { justify-self: stretch; justify-content: center; }
 }
+
+/* PikoBot hero: short name on phones, full headline on larger screens */
+.hero__title--mob { display: none; }
+@media (max-width: 600px) {
+  .hero__title--desk { display: none; }
+  .hero__title--mob { display: block; text-transform: none; }
+}
