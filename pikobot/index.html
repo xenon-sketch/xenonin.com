@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&amp;family=Silkscreen&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/site.css?v=ecb5747b" />
+<link rel="stylesheet" href="../css/site.css?v=60abec57" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "PikoBot", "description": "A palm-sized desk robot that shows expressions, short messages and runs a Pomodoro focus timer. Designed and built in Bangladesh.", "brand": {"@type": "Brand", "name": "Xenon Industries"}, "image": ["https://xenonin.com/assets/brand/og.jpg", "https://xenonin.com/assets/web/piko-classic.webp"], "award": "Bangladesh ICT & Innovation Awards 2026", "color": "Orange, Tan, Black & White", "offers": {"@type": "Offer", "price": "1850", "priceCurrency": "BDT", "availability": "https://schema.org/InStock", "url": "https://xenonin.com/pikobot/", "seller": {"@type": "Organization", "name": "Xenon Industries"}, "shippingDetails": [{"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "50", "currency": "BDT"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "BD", "addressRegion": "Dhaka"}}, {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "100", "currency": "BDT"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "BD"}}]}}</script>
 </head>
 <body>
@@ -53,7 +53,10 @@
     <div class="wrap pk-hero__grid">
       <h1 class="display soon__title pk-hero__title" id="heroTitle">pikobot</h1>
       <div class="pk-hero__photo">
-        <img src="../assets/pikobot/home-tile.webp" alt="An orange PikoBot Classic smiling on his white stand" width="1008" height="1200" fetchpriority="high" />
+        <picture>
+          <source media="(max-width: 760px)" srcset="../assets/pikobot/hero-4x3.webp" width="1200" height="900" />
+          <img src="../assets/pikobot/hero-square.webp" alt="An orange PikoBot Classic smiling on his white stand" width="1400" height="1400" fetchpriority="high" />
+        </picture>
       </div>
       <div class="pk-hero__copy">
         <p>PikoBot is a palm-sized robot that lives on your desk. He pulls faces, shows you short messages and keeps your study or work sessions on track. Plug him in and he wakes up.</p>
