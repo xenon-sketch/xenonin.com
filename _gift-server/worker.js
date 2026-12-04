@@ -28,7 +28,7 @@
 // A gift's day starts when it reaches the bot, so a TofuBot that was offline does not lose it.
 
 const CODE = /^[2-9A-HJKMNP-Z]{8}$/, ID = /^[a-z0-9]{10}$/, KEY = /^[a-z0-9]{16}$/, CLAIM_WINDOW = 600, MAX_BODY = 1048576;
-const MAX_WAITING = 3, MAX_GIF = 700000, MAX_TEXT = 90, MAX_PIC = 8192, MAX_DAILY = 20, SHOWS = { t: 20, b: 20, g: 20 };
+const MAX_WAITING = 3, MAX_GIF = 700000, MAX_TEXT = 90, MAX_PIC = 8192, MAX_DAILY = 20, SHOWS = { t: 40, b: 40, g: 40 };
 // Sends per TofuBot per day (the day turns at midnight Bangladesh time): messages (English or Bangla) and photos.
 const LIMITS = { t: 10, g: 3 };
 const today = () => Math.floor((now() + 6 * 3600) / 86400);

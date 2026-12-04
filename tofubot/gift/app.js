@@ -8,7 +8,7 @@ import { MED } from './fontmed.js';
 const $ = (id) => document.getElementById(id);
 const AB = '23456789ABCDEFGHJKMNPQRSTUVWXYZ', MAXW = 190, BN_PITCH = 31, MAX_DAILY = 20, MAX_GIF = 700000, S = 240;
 let proof = '';   // the 8-letter proof from the QR on TofuBot's screen (#CODE.PROOF): lets the first PIN be set without waiting
-let API = '', code = '', pin = '', me = null, mShows = 4, pShows = 3, gif = null, busy = false;
+let API = '', code = '', pin = '', me = null, mShows = 5, pShows = 5, gif = null, busy = false;
 
 // ---------------------------------------------------------------- small helpers
 function say(id, t, cls = '') { const e = $(id); e.textContent = t || ''; e.className = 'msg' + (cls ? ' ' + cls : ''); }
@@ -33,14 +33,15 @@ async function call(path, opt = {}) {
   j.status = r.status;
   return j;
 }
-function stepper(el, max, cur, set) {   // [-] N [+], 1..max
-  el.innerHTML = '';
-  const mk = (t, l) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.setAttribute('aria-label', l); el.appendChild(b); return b; };
-  const dn = mk('\u2212', 'Fewer times'), n = document.createElement('output'), up = mk('+', 'More times');
-  el.insertBefore(n, up); n.setAttribute('aria-live', 'polite');
-  const show = () => { n.textContent = cur; dn.disabled = cur <= 1; up.disabled = cur >= max; set(cur); };
-  dn.onclick = () => { if (cur > 1) { cur--; show(); } };
-  up.onclick = () => { if (cur < max) { cur++; show(); } };
+const TIMES = [5, 10, 20, 30, 40];   // the times slider's stops
+function stepper(el, max, cur, set) {   // a slider over TIMES (up to max)
+  const T = TIMES.filter((v) => v <= max); let i = Math.max(0, T.indexOf(cur));
+  el.innerHTML = '<div class="slide__top"><output aria-live="polite"></output></div><input type="range" min="0" step="1" aria-label="Times"><div class="slide__ticks"></div>';
+  const n = el.querySelector('output'), r = el.querySelector('input'), tk = el.querySelector('.slide__ticks');
+  r.max = T.length - 1; r.value = i;
+  T.forEach((v, k) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = v; b.tabIndex = -1; b.onclick = () => { r.value = k; show(); }; tk.appendChild(b); });
+  const show = () => { i = +r.value; n.textContent = T[i] + ' times'; r.setAttribute('aria-valuetext', T[i] + ' times'); r.style.setProperty('--p', (i / (T.length - 1) * 100) + '%'); tk.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i)); set(T[i]); };
+  r.oninput = show;
   show();
 }
 function grow(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 4 + 'px'; }
@@ -440,7 +441,7 @@ $('pSend').onclick = async () => {
 };
 
 // ---------------------------------------------------------------- go
-stepper($('mTimes'), 20, mShows, (v) => { mShows = v; });
-stepper($('pTimes'), 20, pShows, (v) => { pShows = v; });
+stepper($('mTimes'), 40, mShows, (v) => { mShows = v; });
+stepper($('pTimes'), 40, pShows, (v) => { pShows = v; });
 face.onload = () => { screen($('mPrev'), prep($('mText').value)); if (dFocus) showDaily(dFocus); };
 document.fonts.load(FONT, 'অA').catch(() => {}).finally(() => { mUpdate(); start(); });

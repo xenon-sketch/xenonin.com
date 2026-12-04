@@ -71,6 +71,17 @@
   .step { align-items: center; }
   .step output { min-width: 44px; text-align: center; font: 700 22px var(--body); font-variant-numeric: tabular-nums; color: var(--ink); }
   .step button:disabled { opacity: .35; cursor: default; }
+  .slide { flex: 1 1 220px; min-width: 0; max-width: 360px; display: flex; flex-direction: column; gap: 2px; }
+  .slide__top output { font: 700 20px var(--body); font-variant-numeric: tabular-nums; color: var(--ink); }
+  .slide input { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; margin: 0; background: transparent; cursor: pointer; }
+  .slide input::-webkit-slider-runnable-track { height: 8px; border-radius: 8px; background: linear-gradient(90deg, var(--ink) var(--p, 0%), var(--line) var(--p, 0%)); }
+  .slide input::-moz-range-track { height: 8px; border-radius: 8px; background: linear-gradient(90deg, var(--ink) var(--p, 0%), var(--line) var(--p, 0%)); }
+  .slide input::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -9px; border-radius: 50%; background: var(--pla); border: 3px solid var(--ink); }
+  .slide input::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--pla); border: 3px solid var(--ink); }
+  .slide input:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 8px; }
+  .slide__ticks { display: flex; justify-content: space-between; padding: 0 4px; }
+  .slide__ticks button { background: none; border: 0; padding: 4px 2px; min-width: 26px; font: 700 14px var(--body); color: var(--ink-soft); cursor: pointer; font-variant-numeric: tabular-nums; }
+  .slide__ticks button.on { color: var(--ink); }
   .compose { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: start; }
   .screen { width: 180px; aspect-ratio: 1; border-radius: 18px; background: #0A0A0A; padding: 10px; box-shadow: 0 0 0 6px #FFFFFF, 0 0 0 7px var(--line); margin: 7px; flex: none; }
   .screen canvas, .screen img { display: block; width: 100%; height: 100%; image-rendering: pixelated; border-radius: 4px; }
@@ -190,7 +201,7 @@
               </div>
               <div class="screen" aria-hidden="true"><canvas id="mPrev" width="240" height="240"></canvas></div>
             </div>
-            <div class="times"><span id="mTimesL">Times today</span><div class="seg step" id="mTimes" role="group" aria-labelledby="mTimesL"></div></div>
+            <div class="times"><span id="mTimesL">Times today</span><div class="slide" id="mTimes" role="group" aria-labelledby="mTimesL"></div></div>
             <div class="actions"><button class="btn btn--ink" id="mSend" disabled>Send message</button></div>
             <p class="small" id="mLim">Up to 10 messages a day</p>
             <p class="msg" id="mm"></p>
@@ -204,7 +215,7 @@
               <div class="screen" id="picScreen" hidden><img id="pv" alt="Picture preview" /></div>
             </div>
             <p class="small" id="pInfo"></p>
-            <div class="times"><span id="pTimesL">Times today</span><div class="seg step" id="pTimes" role="group" aria-labelledby="pTimesL"></div></div>
+            <div class="times"><span id="pTimesL">Times today</span><div class="slide" id="pTimes" role="group" aria-labelledby="pTimesL"></div></div>
             <div class="actions"><button class="btn btn--ink" id="pSend" disabled>Send picture</button></div>
             <p class="small" id="pLim">Up to 3 photos a day</p>
             <p class="msg" id="pmsg"></p>
