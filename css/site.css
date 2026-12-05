@@ -701,3 +701,26 @@ a.contact-card--main:hover { background: #2B2823; }
 }
 
 .shelf__item--photo picture { position: absolute; inset: 0; }
+
+/* Home hero: smaller headline and intro */
+.home-hero__title { font-size: clamp(48px, 7vw, 112px); }
+.home-hero__sub { font-size: clamp(16px, 1.2vw, 18px); margin-top: 20px; }
+
+/* Phones: product cells as a 2 × 2 grid of squares */
+@media (max-width: 600px) {
+  .home-hero__title { font-size: clamp(34px, 10vw, 42px); }
+  .home-hero__sub { font-size: 14px; margin-top: 12px; }
+  .shelf { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .shelf__item, .shelf__item--photo, .shelf__item:not(.shelf__item--photo) {
+    grid-column: auto; aspect-ratio: 1; min-height: 0;
+    flex-direction: column; align-items: stretch; justify-content: space-between;
+    padding: 12px; border-radius: 18px; gap: 6px;
+  }
+  .shelf__item--photo { padding: 0; }
+  .shelf__item:not(.shelf__item--photo) .shelf__art { flex: 1; flex-basis: auto; padding: 0; }
+  .shelf__item:not(.shelf__item--photo) .shelf__art svg { width: 58%; }
+  .shelf__item--photo .shelf__meta { padding: 12px; }
+  .shelf__meta, .shelf__item:not(.shelf__item--photo) .shelf__meta { flex: 0 0 auto; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .shelf__name { font-size: 17px; }
+  .pill { font-size: 11px; padding: 5px 8px; }
+}
