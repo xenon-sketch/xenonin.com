@@ -7,9 +7,9 @@
 const NOTIFY_URL = "https://www.instagram.com/xenon.industries";
 // Each PikoBot has its own order form link (taken from the old site)
 const PRODUCTS = {
-  classic: { status: "buy", formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfCW9DRiWOvLXy0NVFJLAx4bVV4eMl2Oq83eg4WDIAkjex2NQ/viewform?usp=pp_url&entry.550752312=PikoBot+Classic&entry.1019478409=Cash+on+Delivery" },
-  bruno:   { status: "buy", formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfCW9DRiWOvLXy0NVFJLAx4bVV4eMl2Oq83eg4WDIAkjex2NQ/viewform?usp=pp_url&entry.550752312=PikoBot+Transparent+(Limited+Version)&entry.1019478409=Cash+on+Delivery" },
-  bw:      { status: "buy", formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfCW9DRiWOvLXy0NVFJLAx4bVV4eMl2Oq83eg4WDIAkjex2NQ/viewform?usp=pp_url&entry.550752312=PikoBot+Black+%26+White&entry.1019478409=Cash+on+Delivery" },
+  classic: { status: "preorder", formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfCW9DRiWOvLXy0NVFJLAx4bVV4eMl2Oq83eg4WDIAkjex2NQ/viewform?usp=pp_url&entry.550752312=PikoBot+Classic&entry.1019478409=Cash+on+Delivery" },
+  bruno:   { status: "preorder", formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfCW9DRiWOvLXy0NVFJLAx4bVV4eMl2Oq83eg4WDIAkjex2NQ/viewform?usp=pp_url&entry.550752312=PikoBot+Transparent+(Limited+Version)&entry.1019478409=Cash+on+Delivery" },
+  bw:      { status: "preorder", formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfCW9DRiWOvLXy0NVFJLAx4bVV4eMl2Oq83eg4WDIAkjex2NQ/viewform?usp=pp_url&entry.550752312=PikoBot+Black+%26+White&entry.1019478409=Cash+on+Delivery" },
   tofubot: { status: "soon" },
   zenlamp: { status: "soon" },
   clock:   { status: "soon" },
@@ -22,7 +22,7 @@ document.querySelectorAll("[data-action]").forEach((slot) => {
   if (p.status === "buy") {
     slot.innerHTML = `<a class="btn ${style}" href="${p.formUrl}" target="_blank" rel="noopener">Order now</a><span class="stock">In stock, cash on delivery</span>`;
   } else if (p.status === "preorder") {
-    slot.innerHTML = `<a class="btn ${style}" href="${p.formUrl}" target="_blank" rel="noopener">Pre-order</a><span class="stock stock--out">Pre-order now, delivered in 7–10 days</span>`;
+    slot.innerHTML = `<a class="btn ${style}" href="${p.formUrl}" target="_blank" rel="noopener">Pre-order</a><span class="stock stock--out">Pre-order now, delivered in 10–12 days</span>`;
   } else {
     slot.innerHTML = `<span class="stock stock--out">Coming soon</span><a class="btn ${style}" href="${NOTIFY_URL}" target="_blank" rel="noopener">Get notified</a>`;
   }
