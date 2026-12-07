@@ -154,7 +154,7 @@ if (payCalc) {
   const update = () => {
     const shell = payCalc.querySelector('input[name="payShell"]:checked').value;
     document.getElementById("payTotal").textContent = fmt(PRICE);
-    const msg = `Hi Xenon, I paid ${fmt(PRICE)} with Bangla QR for a ${shell} order (free delivery).\nName: \nOrder phone: \nAddress: \nTrxID: \nScreenshot attached.`;
+    const msg = `Hi Xenon, I paid ${fmt(PRICE)} with Bangla QR for a ${shell} order.\nName: \nPhone: \nTrxID: `;
     document.getElementById("payWhatsApp").href = "https://wa.me/8801410975319?text=" + encodeURIComponent(msg);
   };
   payCalc.addEventListener("change", update);
