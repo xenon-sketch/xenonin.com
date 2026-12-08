@@ -724,3 +724,9 @@ a.contact-card--main:hover { background: #2B2823; }
   .shelf__name { font-size: 17px; }
   .pill { font-size: 11px; padding: 5px 8px; }
 }
+
+/* TofuBot: launch line, gift button under the picture */
+.tb-launch { margin: 16px 0 0; font-size: 15px; color: #5C6266; }
+.tb-side { display: grid; gap: 16px; justify-items: center; }
+.tb-side .tb-device { width: 100%; }
+@media (max-width: 760px) { .tb-side .tb-device { max-width: 320px; } }

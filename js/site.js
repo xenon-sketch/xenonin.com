@@ -10,7 +10,7 @@ const PRODUCTS = {
   classic: { status: "preorder", formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfCW9DRiWOvLXy0NVFJLAx4bVV4eMl2Oq83eg4WDIAkjex2NQ/viewform?usp=pp_url&entry.550752312=PikoBot+Classic&entry.1019478409=Cash+on+Delivery" },
   bruno:   { status: "preorder", formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfCW9DRiWOvLXy0NVFJLAx4bVV4eMl2Oq83eg4WDIAkjex2NQ/viewform?usp=pp_url&entry.550752312=PikoBot+Transparent+(Limited+Version)&entry.1019478409=Cash+on+Delivery" },
   bw:      { status: "preorder", formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfCW9DRiWOvLXy0NVFJLAx4bVV4eMl2Oq83eg4WDIAkjex2NQ/viewform?usp=pp_url&entry.550752312=PikoBot+Black+%26+White&entry.1019478409=Cash+on+Delivery" },
-  tofubot: { status: "preorder", formUrl: "https://tally.so/r/lay046", note: "Pre-order now, ships after launch on 20 December" },
+  tofubot: { status: "preorder", formUrl: "https://tally.so/r/lay046", note: "Pre-order now, ships after launch in January" },
   zenlamp: { status: "soon" },
   clock:   { status: "soon" },
 };
@@ -161,7 +161,7 @@ if (payCalc) {
   update();
 }
 /* ---- TofuBot countdown: set the launch time here, e.g. "2027-01-15T20:00:00+06:00". Empty = shows "--" ---- */
-const TOFUBOT_LAUNCH = "2026-12-20T00:00:00+06:00";
+const TOFUBOT_LAUNCH = "2027-01-01T00:00:00+06:00";
 const cd = document.getElementById("countdown");
 if (cd && TOFUBOT_LAUNCH) {
   const end = new Date(TOFUBOT_LAUNCH).getTime();
