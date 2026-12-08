@@ -761,3 +761,20 @@ a.contact-card--main:hover { background: #2B2823; }
   .po__close { top: -54px; right: 14px; background: #fff; }
 }
 @media (prefers-reduced-motion: reduce) { .po[open] { animation: none; } }
+
+/* ---------- Desktop alignment fixes (PikoBot page) ---------- */
+@media (min-width: 961px) {
+  /* pick your piko: two equal cards on the right, photos fill each card */
+  .lineup { grid-template-rows: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  .lineup .bot:not(.bot--hero) .bot__img { aspect-ratio: auto; flex: 1; min-height: 180px; position: relative; }
+  .lineup .bot:not(.bot--hero) .bot__img img { position: absolute; inset: 0; }
+  .lineup .bot__body { align-content: end; }
+  .lineup .bot:not(.bot--hero) .bot__body { min-height: 201px; grid-template-rows: auto 1fr auto; box-sizing: border-box; }
+
+  /* pay early: QR + calculator side by side, steps in one row underneath */
+  .pay { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); grid-template-areas: "qr calc" "steps steps" "wa wa"; align-items: stretch; row-gap: 28px; }
+  .pay__qr { display: flex; flex-direction: column; justify-content: center; }
+  .pay__calc { align-content: center; padding: 8px 0; }
+  .bill { max-width: none; }
+  .pay__steps { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 0; }
+}
