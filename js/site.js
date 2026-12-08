@@ -175,3 +175,21 @@ if (cd && TOFUBOT_LAUNCH) {
   };
   tick();
 }
+
+/* ---- TofuBot pre-order pop-up: keeps people on the site ---- */
+const po = document.getElementById("preorder");
+if (po && typeof po.showModal === "function") {
+  const frame = po.querySelector("iframe");
+  document.querySelectorAll("[data-preorder]").forEach((a) =>
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (!frame.src) frame.src = frame.dataset.src;
+      po.showModal();
+      document.body.style.overflow = "hidden";
+    })
+  );
+  const close = () => po.close();
+  po.querySelectorAll("[data-po-close]").forEach((b) => b.addEventListener("click", close));
+  po.addEventListener("click", (e) => { if (e.target === po) close(); });
+  po.addEventListener("close", () => { document.body.style.overflow = ""; });
+}

@@ -730,3 +730,34 @@ a.contact-card--main:hover { background: #2B2823; }
 .tb-side { display: grid; gap: 16px; justify-items: center; }
 .tb-side .tb-device { width: 100%; }
 @media (max-width: 760px) { .tb-side .tb-device { max-width: 320px; } }
+
+/* ---------- TofuBot pre-order pop-up ---------- */
+.po { padding: 0; border: 0; background: transparent; width: min(1040px, calc(100vw - 32px)); max-width: none; max-height: calc(100vh - 32px); color: var(--ink); }
+.po::backdrop { background: rgba(28,26,23,.55); backdrop-filter: blur(6px); }
+.po[open] { animation: poIn .22s ease-out; }
+@keyframes poIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+.po__panel { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); border-radius: 28px; overflow: hidden; background: #fff; height: min(760px, calc(100vh - 32px)); box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+.po__side { background: #EEF1F2; padding: 36px 34px; display: flex; flex-direction: column; gap: 22px; }
+.po__bot { display: grid; justify-items: center; padding: 26px 0 8px; border-radius: 22px; background: radial-gradient(circle at 50% 42%, #FFFFFF 0, #E2E7EA 70%); }
+.po__bot .tb-device__body { width: 150px; }
+.po__bot .tb-device__stand { width: 90px; height: 18px; }
+.po__title { font-size: 46px; line-height: .95; }
+.po__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 16px; }
+.po__list li { position: relative; padding-left: 30px; }
+.po__list li::before { content: ""; position: absolute; left: 0; top: 2px; width: 19px; height: 19px; border-radius: 6px; background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F7F6F3' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 13px no-repeat; }
+.po__form { position: relative; background: #fff; }
+.po__form iframe { width: 100%; height: 100%; border: 0; display: block; padding: 24px 28px 0 34px; box-sizing: border-box; }
+.po__close { position: absolute; top: 16px; right: 16px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #EEF1F2; cursor: pointer; }
+.po__close span, .po__close span::after { position: absolute; left: 13px; top: 21px; width: 18px; height: 2.5px; border-radius: 2px; background: var(--ink); transform: rotate(45deg); content: ""; }
+.po__close span::after { left: 0; top: 0; transform: rotate(90deg); }
+.po__close:hover { background: #E2E7EA; }
+@media (max-width: 760px) {
+  .po { width: 100vw; max-height: 100dvh; height: 100dvh; margin: 0; }
+  .po__panel { grid-template-columns: 1fr; grid-template-rows: auto 1fr; height: 100dvh; border-radius: 0; }
+  .po__side { padding: 18px 20px; flex-direction: row; align-items: center; gap: 14px; }
+  .po__bot, .po__list { display: none; }
+  .po__title { font-size: 28px; }
+  .po__form iframe { padding: 8px 16px 0; }
+  .po__close { top: -54px; right: 14px; background: #fff; }
+}
+@media (prefers-reduced-motion: reduce) { .po[open] { animation: none; } }

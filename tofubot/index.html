@@ -15,7 +15,7 @@
 <meta property="og:title" content="TofuBot is coming | Xenon Industries" />
 <meta property="og:description" content="Something new from the makers of PikoBot. Get notified when TofuBot drops." />
 <meta property="og:image" content="https://xenonin.com/assets/brand/og.jpg" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.youtube-nocookie.com https://tally.so; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <link rel="icon" href="../favicon.ico" sizes="any" />
 <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg" />
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&amp;family=Silkscreen&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/site.css?v=fe84acbe" />
+<link rel="stylesheet" href="../css/site.css?v=e3c80e6a" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +59,7 @@
           <div><strong data-cd="s">--</strong><span>seconds</span></div>
         </div>
         <div class="feature__cta">
-          <a class="btn btn--ink" href="https://tally.so/r/lay046" target="_blank" rel="noopener">Pre-order</a>
+          <a class="btn btn--ink" href="https://tally.so/r/lay046" target="_blank" rel="noopener" data-preorder>Pre-order</a>
         </div>
         <p class="tb-launch">TofuBot launches in January 2027.</p>
       </div>
@@ -93,6 +93,25 @@
     </div>
   </section>
 </main>
+
+<dialog class="po" id="preorder" aria-labelledby="poTitle">
+  <div class="po__panel">
+    <aside class="po__side">
+      <div class="po__bot" aria-hidden="true"><div class="tb-device__body"><div class="tb-device__screen"><span class="tb-eye"></span><span class="tb-eye"></span></div></div><div class="tb-device__stand"></div></div>
+      <h2 class="display po__title" id="poTitle">reserve your<br />tofubot</h2>
+      <ul class="po__list">
+        <li>First batch, launching January 2027</li>
+        <li>Cash on delivery</li>
+        <li>Gift it: we'll add your note on paper</li>
+        <li>We confirm every order on WhatsApp</li>
+      </ul>
+    </aside>
+    <div class="po__form">
+      <button type="button" class="po__close" aria-label="Close pre-order form" data-po-close><span aria-hidden="true"></span></button>
+      <iframe title="TofuBot pre-order form" data-src="https://tally.so/embed/lay046?hideTitle=1&amp;transparentBackground=1&amp;alignLeft=1" loading="lazy"></iframe>
+    </div>
+  </div>
+</dialog>
 
 <footer class="footer">
   <div class="wrap">
@@ -137,6 +156,6 @@
   </div>
 </footer>
 
-<script src="../js/site.js?v=b7b9c99f" defer></script>
+<script src="../js/site.js?v=7631511a" defer></script>
 </body>
 </html>
