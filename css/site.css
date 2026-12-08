@@ -778,3 +778,7 @@ a.contact-card--main:hover { background: #2B2823; }
   .bill { max-width: none; }
   .pay__steps { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 0; }
 }
+
+/* Hero titles never run into the photo: size capped to the text column */
+.pk-hero__title, .tb-hero .soon__title { font-size: clamp(56px, 7.2vw, 120px); }
+.pk-hero__grid > *, .tb-hero__grid > * { min-width: 0; }
