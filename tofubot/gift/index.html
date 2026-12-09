@@ -64,6 +64,12 @@
   .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); flex: none; }
   .dot--off { background: #B9B2A7; }
   .times { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .when { display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap; margin-top: 12px; }
+  .when > span { font-weight: 700; font-size: 15px; }
+  .seg2 { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--soft); }
+  .seg2 button { border: 0; background: none; padding: 8px 14px; border-radius: 999px; font: 700 14px var(--body); color: var(--ink-soft); cursor: pointer; }
+  .seg2 button.on { background: var(--ink); color: var(--pla); }
+  .dt { width: auto; min-width: 0; flex: 1 1 210px; max-width: 280px; padding: 10px 12px; font: 600 15px var(--body); }
   .times span { font-weight: 700; font-size: 15px; }
   .seg { display: inline-flex; gap: 6px; }
   .seg button { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--line); background: var(--pla); font: 700 17px var(--body); color: var(--ink); cursor: pointer; }
@@ -202,6 +208,7 @@
               <div class="screen" aria-hidden="true"><canvas id="mPrev" width="240" height="240"></canvas></div>
             </div>
             <div class="times"><span id="mTimesL">Times today</span><div class="slide" id="mTimes" role="group" aria-labelledby="mTimesL"></div></div>
+            <div class="when"><span>When</span><div class="seg2" id="mWhen"><button type="button" class="on" data-w="0">Now</button><button type="button" data-w="1">Pick a time</button></div><input type="datetime-local" class="field dt" id="mAt" hidden aria-label="Bangladesh time"></div>
             <div class="actions"><button class="btn btn--ink" id="mSend" disabled>Send message</button></div>
             <p class="small" id="mLim">Up to 10 messages a day</p>
             <p class="msg" id="mm"></p>
@@ -216,6 +223,7 @@
             </div>
             <p class="small" id="pInfo"></p>
             <div class="times"><span id="pTimesL">Times today</span><div class="slide" id="pTimes" role="group" aria-labelledby="pTimesL"></div></div>
+            <div class="when"><span>When</span><div class="seg2" id="pWhen"><button type="button" class="on" data-w="0">Now</button><button type="button" data-w="1">Pick a time</button></div><input type="datetime-local" class="field dt" id="pAt" hidden aria-label="Bangladesh time"></div>
             <div class="actions"><button class="btn btn--ink" id="pSend" disabled>Send picture</button></div>
             <p class="small" id="pLim">Up to 3 photos a day</p>
             <p class="msg" id="pmsg"></p>

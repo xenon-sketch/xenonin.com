@@ -298,16 +298,46 @@ function render() {
     const sm = row.querySelector('small');
     const times = it.shows + (it.shows === 1 ? ' time' : ' times');
     if (!it.delivered) {
-      sm.textContent = 'On the way · ' + times;
+      sm.textContent = (it.at ? 'Scheduled · ' + bdTime(it.at) : 'On the way') + ' · ' + times;
       const b = document.createElement('button'); b.className = 'linkbtn'; b.textContent = 'Take back';
       b.onclick = async () => { b.disabled = true; const j = await call('/v1/del/' + code + '/' + it.id, { method: 'POST' }); if (!j.ok) alertMsg(j.error); refresh(); };
       row.appendChild(b);
-    } else if (it.expires > me.now) { sm.textContent = 'On TofuBot today · ' + times; sm.className = 'on'; }
+    } else if (it.at && it.at > me.now) { sm.textContent = 'On TofuBot · shows ' + bdTime(it.at) + ' · ' + times; sm.className = 'on'; }
+    else if (it.expires > me.now) { sm.textContent = 'On TofuBot today · ' + times; sm.className = 'on'; }
     else sm.textContent = 'Shown';
     el.appendChild(row);
   }
 }
 function alertMsg(t) { say('mm', t, 'bad'); }
+// ---- when to show (0.7.28): now, or a time picked in Bangladesh time (at least 30 minutes ahead: TofuBot checks every 30 minutes)
+const BD = 6 * 3600, DAY_N = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MON_N = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function bdTime(at) {
+  const d = new Date((at + BD) * 1000), h = d.getUTCHours(), m = d.getUTCMinutes();
+  return DAY_N[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MON_N[d.getUTCMonth()] + ', ' + ((h + 11) % 12 + 1) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' AM' : ' PM');
+}
+const bdInput = (at) => new Date((at + BD) * 1000).toISOString().slice(0, 16);   // unix -> "YYYY-MM-DDTHH:MM" in Bangladesh time
+function bdParse(v) { const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(v || ''); return m ? Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5]) / 1000 - BD : 0; }
+function whenBox(seg, input) {
+  let on = 0;
+  const now = () => Math.floor(Date.now() / 1000);
+  const sync = () => { seg.querySelectorAll('button').forEach((b) => b.classList.toggle('on', +b.dataset.w === on)); input.hidden = !on;
+    input.min = bdInput(now() + 1800); input.max = bdInput(now() + 30 * 86400); };
+  seg.querySelectorAll('button').forEach((b) => { b.onclick = () => {
+    on = +b.dataset.w;
+    if (on && !input.value) { const t = now() + 3600; input.value = bdInput(t - (t % 1800) + 1800); }   // a round half hour, an hour or more ahead
+    sync();
+  }; });
+  sync();
+  return {
+    at() { if (!on) return { at: 0 }; const a = bdParse(input.value);
+      if (!a) return { err: 'Pick a date and time' };
+      if (a < now() + 1800) return { err: 'Pick a time at least 30 minutes from now' };
+      if (a > now() + 30 * 86400) return { err: 'Pick a time within a month' };
+      return { at: a }; },
+    reset() { on = 0; input.value = ''; sync(); },
+  };
+}
+const mWhen = whenBox($('mWhen'), $('mAt')), pWhen = whenBox($('pWhen'), $('pAt'));
 async function refresh() {
   if (!pin) return;
   const j = await call('/v1/me/' + code);
@@ -380,13 +410,15 @@ function mUpdate() {
 $('mText').addEventListener('input', () => { mUpdate(); say('mm', ''); });
 $('mSend').onclick = async () => {
   const p = mUpdate(); if (!p.ok) return;
+  const w = mWhen.at(); if (w.err) { say('mm', w.err, 'bad'); return; }
   $('mSend').disabled = true; say('mm', 'Sending…');
+  const q = '&shows=' + mShows + (w.at ? '&at=' + w.at : '');
   const j = p.kind === 'b'
-    ? await call('/v1/send/' + code + '?kind=b&shows=' + mShows, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t: $('mText').value.trim(), b: b64(withN(p)) }) })
-    : await call('/v1/send/' + code + '?kind=t&shows=' + mShows, { method: 'POST', headers: { 'content-type': 'text/plain' }, body: p.clean });
+    ? await call('/v1/send/' + code + '?kind=b' + q, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t: $('mText').value.trim(), b: b64(withN(p)) }) })
+    : await call('/v1/send/' + code + '?kind=t' + q, { method: 'POST', headers: { 'content-type': 'text/plain' }, body: p.clean });
   if (!j.ok) { say('mm', j.error, 'bad'); $('mSend').disabled = false; if (j.limit) refresh(); return; }
-  $('mText').value = ''; mUpdate();
-  say('mm', 'Sent. TofuBot picks it up within 30 minutes.', 'ok'); refresh();
+  $('mText').value = ''; mUpdate(); mWhen.reset();
+  say('mm', w.at ? 'Scheduled for ' + bdTime(w.at) + '.' : 'Sent. TofuBot picks it up within 30 minutes.', 'ok'); refresh();
 };
 
 // ---- a picture for today (turned into a 240x240 GIF here)
@@ -433,11 +465,12 @@ $('file').onchange = async () => {
 };
 $('pSend').onclick = async () => {
   if (!gif) return;
+  const w = pWhen.at(); if (w.err) { say('pmsg', w.err, 'bad'); return; }
   $('pSend').disabled = true; say('pmsg', 'Sending…');
-  const j = await call('/v1/send/' + code + '?kind=g&shows=' + pShows, { method: 'POST', headers: { 'content-type': 'image/gif' }, body: gif });
+  const j = await call('/v1/send/' + code + '?kind=g&shows=' + pShows + (w.at ? '&at=' + w.at : ''), { method: 'POST', headers: { 'content-type': 'image/gif' }, body: gif });
   if (!j.ok) { say('pmsg', j.error, 'bad'); $('pSend').disabled = false; if (j.limit) refresh(); return; }
-  gif = null; $('file').value = ''; $('picScreen').hidden = true; $('pickT').textContent = 'Choose a photo or GIF'; $('pInfo').textContent = '';
-  say('pmsg', 'Sent. TofuBot picks it up within 30 minutes.', 'ok'); refresh();
+  gif = null; $('file').value = ''; $('picScreen').hidden = true; $('pickT').textContent = 'Choose a photo or GIF'; $('pInfo').textContent = ''; pWhen.reset();
+  say('pmsg', w.at ? 'Scheduled for ' + bdTime(w.at) + '.' : 'Sent. TofuBot picks it up within 30 minutes.', 'ok'); refresh();
 };
 
 // ---------------------------------------------------------------- go

@@ -6,6 +6,10 @@
 //   GET  /v1/d/<code>?f=<firmware>&c=<chip id>&k=<key>[&s=1]   what is waiting (s=1: the code is on the bot's screen right now). Plain text ("tofu 1" then "x" = this code belongs to another chip: make a new one):
 //                                       "tofu 1"
 //                                       "i <id> <t|b|g> <shows> <expires unix> <bytes> <face> [text]"   one line per gift (max 3)
+//                                       "s <id> <t|b|g> <shows> <expires unix> <bytes> <face> <at unix> [text]"   a scheduled gift (0.7.28+),
+//                                         listed up to an hour before its time; the bot holds it and shows it at that minute.
+//                                         Older bots get it as an "i" line once the time has come.
+//                                       "u <version> <bytes> <md5>"                                    a newer firmware (0.7.28+, see FW_LATEST)
 //                                       "l <version> <bytes> <count>"                                  the gifter's daily texts
 //   GET  /v1/m/<code>/<id>             the file of one gift: a GIF (g) or a text picture (b, see below)
 //   GET  /v1/a/<code>/<id>             "I have it": delivered. The file is then deleted here.
@@ -17,7 +21,8 @@
 //   GET  /v1/me/<code>                 PIN check + overview: daily text count, sent gifts and their status
 //   GET  /v1/daily/<code>              the daily texts (only for Edit)
 //   POST /v1/daily/<code>              {"items":[{"t":"text"} | {"t":"text","b":"<base64 text picture>"}]}: replaces the list (max 20)
-//   POST /v1/send/<code>?kind=t|b|g&shows=N  (at most 10 messages, t or b, and 3 photos, g, per day; 429 + limit when reached)
+//   POST /v1/send/<code>?kind=t|b|g&shows=N[&at=unix]  (at most 10 messages, t or b, and 3 photos, g, per day; 429 + limit when reached)
+//                                      at: show it first at that time (at least 30 minutes ahead, at most 31 days)
 //                                      t: body = English text. b: body = {"t":text,"b":base64 text picture}. g: body = a GIF.
 //   POST /v1/del/<code>/<id>           take back a gift that has not reached the bot yet
 //
@@ -31,6 +36,11 @@ const CODE = /^[2-9A-HJKMNP-Z]{8}$/, ID = /^[a-z0-9]{10}$/, KEY = /^[a-z0-9]{16}
 const MAX_WAITING = 3, MAX_GIF = 700000, MAX_TEXT = 90, MAX_PIC = 8192, MAX_DAILY = 20, SHOWS = { t: 40, b: 40, g: 40 };
 // Sends per TofuBot per day (the day turns at midnight Bangladesh time): messages (English or Bangla) and photos.
 const LIMITS = { t: 10, g: 3 };
+// One-tap update (firmware 0.7.28+): the newest firmware. Its file is tofubot/fw/<v>.tfw on the website (scrambled; see tools/fw).
+// null = nothing newer than what the bots have. Release: tools/fw/make_tfw.py writes the file and prints this line.
+const FW_LATEST = null;   // e.g. { v: '0.7.29', size: 668512, md5: '0123456789abcdef0123456789abcdef' }
+const fwNum = f => { const m = /(\d+)\.(\d+)\.(\d+)/.exec(String(f || '')); return m ? (+m[1]) * 1e6 + (+m[2]) * 1e3 + (+m[3]) : 0; };
+const SCHED_MIN = 25 * 60, SCHED_MAX = 31 * 86400;   // the page asks for 30 minutes ahead; a little slack for slow phones
 const today = () => Math.floor((now() + 6 * 3600) / 86400);
 const now = () => Math.floor(Date.now() / 1000);
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET,POST,OPTIONS', 'access-control-allow-headers': 'content-type,x-pin', 'access-control-max-age': '86400' };
@@ -79,9 +89,10 @@ async function hashPin(salt, pin) {
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('tofubot:' + salt + ':' + pin));
   return Array.from(new Uint8Array(d), x => x.toString(16).padStart(2, '0')).join('');
 }
-async function tidy(db, code) {   // finished gifts go a day after their last day; never-delivered ones after 14 days
+async function tidy(db, code) {   // finished gifts go a day after their last day; never-delivered ones 14 days after they were due
   const t = now();
-  await db.prepare('DELETE FROM items WHERE code = ? AND ((delivered IS NOT NULL AND expires < ?) OR (delivered IS NULL AND created < ?))').bind(code, t - 86400, t - 14 * 86400).run();
+  await db.prepare('DELETE FROM items WHERE code = ? AND ((delivered IS NOT NULL AND expires < ?) OR (delivered IS NULL AND COALESCE((SELECT at FROM sched WHERE sched.id = items.id), created) < ?))').bind(code, t - 86400, t - 14 * 86400).run();
+  await db.prepare('DELETE FROM sched WHERE id NOT IN (SELECT id FROM items)').run();
   await db.prepare('DELETE FROM sends WHERE code = ? AND day < ?').bind(code, today() - 1).run();
 }
 async function leftToday(db, code) {   // what this TofuBot can still be sent today
@@ -153,9 +164,14 @@ export default {
       const fw = (u.searchParams.get('f') || '').slice(0, 24);
       if (u.searchParams.get('s') === '1' && KEY.test(u.searchParams.get('k') || '')) await db.prepare('INSERT INTO shown (code, at) VALUES (?, ?) ON CONFLICT(code) DO UPDATE SET at = excluded.at').bind(code, t).run();
       await db.prepare('INSERT INTO devices (code, seen, fw) VALUES (?, ?, ?) ON CONFLICT(code) DO UPDATE SET seen = excluded.seen, fw = excluded.fw WHERE devices.seen < excluded.seen - 600').bind(code, t, fw).run();
-      const r = await db.prepare('SELECT id, kind, shows, days, size, face, text FROM items WHERE code = ? AND delivered IS NULL ORDER BY created LIMIT ?').bind(code, MAX_WAITING).all();
+      const nb = fwNum(fw) >= fwNum('0.7.28');   // knows scheduled gifts and the one-tap update
+      const r = await db.prepare('SELECT i.id, i.kind, i.shows, i.days, i.size, i.face, i.text, s.at FROM items i LEFT JOIN sched s ON s.id = i.id WHERE i.code = ? AND i.delivered IS NULL AND (s.at IS NULL OR s.at <= ?) ORDER BY i.created LIMIT ?').bind(code, nb ? t + 3600 : t, MAX_WAITING).all();
       let out = 'tofu 1\n';
-      for (const g of r.results) out += `i ${g.id} ${g.kind} ${g.shows} ${t + g.days * 86400} ${g.size} ${g.face}${g.kind === 't' ? ' ' + g.text : ''}\n`;
+      for (const g of r.results) {
+        const exp = Math.max(g.at || 0, t) + g.days * 86400, tx = g.kind === 't' ? ' ' + g.text : '';
+        out += g.at && nb ? `s ${g.id} ${g.kind} ${g.shows} ${exp} ${g.size} ${g.face} ${g.at}${tx}\n` : `i ${g.id} ${g.kind} ${g.shows} ${exp} ${g.size} ${g.face}${tx}\n`;
+      }
+      if (FW_LATEST && nb && fwNum(FW_LATEST.v) > fwNum(fw)) out += `u ${FW_LATEST.v} ${FW_LATEST.size} ${FW_LATEST.md5}\n`;
       const d = await db.prepare('SELECT ver, n, length(blob) AS size FROM daily WHERE code = ?').bind(code).first();
       out += d ? `l ${d.ver} ${d.n ? d.size : 0} ${d.n}\n` : 'l 0 0 0\n';
       return text(out);
@@ -168,7 +184,7 @@ export default {
     }
     if (op === 'a') {
       if (!ID.test(id)) return text('not found', 404);
-      await db.prepare('UPDATE items SET delivered = ?, expires = ? + days * 86400, data = NULL WHERE id = ? AND code = ? AND delivered IS NULL').bind(t, t, id, code).run();
+      await db.prepare('UPDATE items SET delivered = ?, expires = MAX(?, COALESCE((SELECT at FROM sched WHERE sched.id = items.id), 0)) + days * 86400, data = NULL WHERE id = ? AND code = ? AND delivered IS NULL').bind(t, t, id, code).run();
       return text('ok');
     }
     if (op === 'l') {
@@ -202,7 +218,7 @@ export default {
       await tidy(db, code);
       const d = await db.prepare('SELECT seen FROM devices WHERE code = ?').bind(code).first();
       const l = await db.prepare('SELECT n FROM daily WHERE code = ?').bind(code).first();
-      const r = await db.prepare('SELECT id, kind, text, shows, created, delivered, expires FROM items WHERE code = ? ORDER BY created DESC LIMIT 20').bind(code).all();
+      const r = await db.prepare('SELECT i.id, i.kind, i.text, i.shows, i.created, i.delivered, i.expires, s.at FROM items i LEFT JOIN sched s ON s.id = i.id WHERE i.code = ? ORDER BY i.created DESC LIMIT 20').bind(code).all();
       return json({ ok: 1, now: t, ago: d ? Math.max(0, t - d.seen) : -1, daily: l ? l.n : 0, items: r.results, left: await leftToday(db, code), limits: LIMITS });
     }
     if (op === 'daily' && req.method === 'GET') {
@@ -235,6 +251,7 @@ export default {
     if (op === 'del' && req.method === 'POST') {
       if (!ID.test(id)) return json({ ok: 0 }, 404);
       const r = await db.prepare('DELETE FROM items WHERE id = ? AND code = ? AND delivered IS NULL').bind(id, code).run();
+      if (r.meta.changes) await db.prepare('DELETE FROM sched WHERE id = ?').bind(id).run();
       return r.meta.changes ? json({ ok: 1 }) : json({ ok: 0, error: 'It already reached TofuBot' }, 409);
     }
     if (op === 'send' && req.method === 'POST') {
@@ -242,25 +259,28 @@ export default {
       if (n.n >= MAX_WAITING) return json({ ok: 0, error: 'Already 3 gifts on the way. Wait until TofuBot picks them up.' }, 409);
       const kind = ['t', 'b', 'g'].includes(u.searchParams.get('kind')) ? u.searchParams.get('kind') : 't';
       const shows = Math.min(SHOWS[kind], Math.max(1, parseInt(u.searchParams.get('shows'), 10) || 1)), gid = newId();
+      const at = parseInt(u.searchParams.get('at'), 10) || 0;
+      if (at && (at < t + SCHED_MIN || at > t + SCHED_MAX)) return json({ ok: 0, error: 'Pick a time at least 30 minutes from now, within a month' }, 400);
+      const sched = async () => { if (at) await db.prepare('INSERT INTO sched (id, at) VALUES (?, ?)').bind(gid, at).run(); };
       if (kind === 't') {
         const note = cleanNote(await req.text());
         if (!note || note.length > MAX_TEXT) return json({ ok: 0, error: note ? 'Too long' : 'Write a message' }, 400);
         if (!(await takeSend(db, code, 't'))) return json({ ok: 0, limit: 't', error: LIMIT_MSG.t }, 429);
         await db.prepare("INSERT INTO items (id, code, kind, text, face, shows, days, created) VALUES (?, ?, 't', ?, 6, ?, 1, ?)").bind(gid, code, note, shows, t).run();
-        return json({ ok: 1, id: gid });
+        await sched(); return json({ ok: 1, id: gid, at });
       }
       if (kind === 'b') {
         const body = await req.json().catch(() => null), pic = body && unb64(body.b), raw = String((body && body.t) || '').trim().slice(0, 300);
         if (!checkPic(pic)) return json({ ok: 0, error: 'The message could not be prepared' }, 400);
         if (!(await takeSend(db, code, 't'))) return json({ ok: 0, limit: 't', error: LIMIT_MSG.t }, 429);
         await db.prepare("INSERT INTO items (id, code, kind, text, face, shows, days, created, size, data) VALUES (?, ?, 'b', ?, 6, ?, 1, ?, ?, ?)").bind(gid, code, raw, shows, t, pic.length, pic).run();
-        return json({ ok: 1, id: gid });
+        await sched(); return json({ ok: 1, id: gid, at });
       }
       const b = new Uint8Array(await req.arrayBuffer());
       if (b.length < 20 || b.length > MAX_GIF || String.fromCharCode(b[0], b[1], b[2], b[3]) !== 'GIF8') return json({ ok: 0, error: 'The picture must be a GIF under 700 KB' }, 400);
       if (!(await takeSend(db, code, 'g'))) return json({ ok: 0, limit: 'g', error: LIMIT_MSG.g }, 429);
       await db.prepare("INSERT INTO items (id, code, kind, face, shows, days, created, size, data) VALUES (?, ?, 'g', 6, ?, 1, ?, ?, ?)").bind(gid, code, shows, t, b.length, b).run();
-      return json({ ok: 1, id: gid });
+      await sched(); return json({ ok: 1, id: gid, at });
     }
     return json({ ok: 0, error: 'Not found' }, 404);
   }
