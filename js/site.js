@@ -146,15 +146,13 @@ if (!reduceMotion && "IntersectionObserver" in window) {
   reels.forEach((v) => io.observe(v));
 }
 
-/* ---- Pay early: total + WhatsApp proof message (free delivery) ---- */
+/* ---- Pay first: prefilled WhatsApp message (we reply with the Bangla QR) ---- */
 const payCalc = document.querySelector(".pay__calc");
 if (payCalc) {
-  const PRICE = 1900;
-  const fmt = (n) => "৳" + n.toLocaleString("en-US");
   const update = () => {
     const shell = payCalc.querySelector('input[name="payShell"]:checked').value;
-    document.getElementById("payTotal").textContent = fmt(PRICE);
-    const msg = `Hi Xenon, I paid ${fmt(PRICE)} with Bangla QR for a ${shell} order.\nName: \nPhone: \nTrxID: \nPayment screenshot attached.`;
+    const who = payCalc.querySelector('input[name="payFor"]:checked').value;
+    const msg = `Hi Xenon, I wanna pay first for a ${shell}.\nName: \nPhone: \nIt's for: ${who}`;
     document.getElementById("payWhatsApp").href = "https://wa.me/8801410975319?text=" + encodeURIComponent(msg);
   };
   payCalc.addEventListener("change", update);

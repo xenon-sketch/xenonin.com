@@ -782,3 +782,11 @@ a.contact-card--main:hover { background: #2B2823; }
 /* Hero titles never run into the photo: size capped to the text column */
 .pk-hero__title, .tb-hero .soon__title { font-size: clamp(56px, 7.2vw, 120px); }
 .pk-hero__grid > *, .tb-hero__grid > * { min-width: 0; }
+
+/* Pay first via WhatsApp (no QR on page) */
+.pay.pay--wa { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); grid-template-areas: "calc steps"; align-items: start; }
+.pay--wa .pay__calc { grid-template-columns: minmax(0, 1fr); align-content: start; padding: 0; gap: 20px; }
+.pay--wa .bill { max-width: none; }
+.pay--wa .pay__wa { grid-area: auto; justify-self: stretch; justify-content: center; margin-top: 4px; }
+.pay--wa .pay__steps { grid-template-columns: 1fr; margin: 0; }
+@media (max-width: 960px) { .pay.pay--wa { grid-template-columns: 1fr; grid-template-areas: "calc" "steps"; } }
