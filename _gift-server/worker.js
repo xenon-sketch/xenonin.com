@@ -38,7 +38,7 @@ const MAX_WAITING = 3, MAX_GIF = 700000, MAX_TEXT = 90, MAX_PIC = 8192, MAX_DAIL
 const LIMITS = { t: 10, g: 3 };
 // One-tap update (firmware 0.7.28+): the newest firmware. Its file is tofubot/fw/<v>.tfw on the website (scrambled; see tools/fw).
 // null = nothing newer than what the bots have. Release: tools/fw/make_tfw.py writes the file and prints this line.
-const FW_LATEST = { v: '0.7.35', size: 677856, md5: '9558608d7263e6c79c04ec8ffefefd68' };   // null = nothing to offer. e.g. { v: '0.7.29', size: 668512, md5: '0123456789abcdef0123456789abcdef' }
+const FW_LATEST = { v: '0.7.36', size: 678480, md5: 'd9a7fbfe0276bafe491db69ad8700088' };   // null = nothing to offer. e.g. { v: '0.7.29', size: 668512, md5: '0123456789abcdef0123456789abcdef' }
 const fwNum = f => { const m = /(\d+)\.(\d+)\.(\d+)/.exec(String(f || '')); return m ? (+m[1]) * 1e6 + (+m[2]) * 1e3 + (+m[3]) : 0; };
 const SCHED_MIN = 25 * 60, SCHED_MAX = 31 * 86400;   // the page asks for 30 minutes ahead; a little slack for slow phones
 const today = () => Math.floor((now() + 6 * 3600) / 86400);
