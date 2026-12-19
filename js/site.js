@@ -1,4 +1,6 @@
 /* Xenon Industries site script */
+const BN = document.documentElement.lang === "bn";
+const L = (en, bn) => (BN ? bn : en);   // English text, Bangla text
 
 /* ---- Stock + order buttons: edit here when stock changes ----
    status: "buy"      -> "Order now" button, opens the order form (cash on delivery)
@@ -10,7 +12,7 @@ const PRODUCTS = {
   classic: { status: "preorder", formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfCW9DRiWOvLXy0NVFJLAx4bVV4eMl2Oq83eg4WDIAkjex2NQ/viewform?usp=pp_url&entry.550752312=PikoBot+Classic&entry.1019478409=Cash+on+Delivery" },
   bruno:   { status: "preorder", formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfCW9DRiWOvLXy0NVFJLAx4bVV4eMl2Oq83eg4WDIAkjex2NQ/viewform?usp=pp_url&entry.550752312=PikoBot+Transparent+(Limited+Version)&entry.1019478409=Cash+on+Delivery" },
   bw:      { status: "preorder", formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfCW9DRiWOvLXy0NVFJLAx4bVV4eMl2Oq83eg4WDIAkjex2NQ/viewform?usp=pp_url&entry.550752312=PikoBot+Black+%26+White&entry.1019478409=Cash+on+Delivery" },
-  tofubot: { status: "soon", formUrl: "https://tally.so/r/lay046", note: "Pre-order now, ships after launch in January" },
+  tofubot: { status: "soon", formUrl: "https://tally.so/r/lay046", note: L("Pre-order now, ships after launch in January", "এখনই প্রি-অর্ডার করুন, জানুয়ারিতে লঞ্চের পর পাঠানো হবে") },
   zenlamp: { status: "soon" },
   clock:   { status: "soon" },
 };
@@ -20,17 +22,17 @@ document.querySelectorAll("[data-action]").forEach((slot) => {
   if (!p) return;
   const style = slot.dataset.style || "btn--ink";
   if (p.status === "buy") {
-    slot.innerHTML = `<a class="btn ${style}" href="${p.formUrl}" target="_blank" rel="noopener">Order now</a><span class="stock">In stock, cash on delivery</span>`;
+    slot.innerHTML = `<a class="btn ${style}" href="${p.formUrl}" target="_blank" rel="noopener">${L("Order now", "অর্ডার করুন")}</a><span class="stock">${L("In stock, cash on delivery", "স্টকে আছে, ক্যাশ অন ডেলিভারি")}</span>`;
   } else if (p.status === "preorder") {
-    slot.innerHTML = `<a class="btn ${style}" href="${p.formUrl}" target="_blank" rel="noopener">Pre-order</a><span class="stock stock--out">${p.note || "Pre-order now, delivered in 10–12 days"}</span>`;
+    slot.innerHTML = `<a class="btn ${style}" href="${p.formUrl}" target="_blank" rel="noopener">${L("Pre-order", "প্রি-অর্ডার")}</a><span class="stock stock--out">${p.note || L("Pre-order now, delivered in 10–12 days", "এখনই প্রি-অর্ডার করুন, ১০–১২ দিনে ডেলিভারি")}</span>`;
   } else {
-    slot.innerHTML = `<span class="stock stock--out">Coming soon</span><a class="btn ${style}" href="${NOTIFY_URL}" target="_blank" rel="noopener">Get notified</a>`;
+    slot.innerHTML = `<span class="stock stock--out">${L("Coming soon", "শীঘ্রই আসছে")}</span><a class="btn ${style}" href="${NOTIFY_URL}" target="_blank" rel="noopener">${L("Get notified", "আপডেট পান")}</a>`;
   }
 });
 
 document.querySelectorAll("[data-pill]").forEach((el) => {
   const p = PRODUCTS[el.dataset.pill];
-  if (p) el.textContent = { buy: "Order now", preorder: "Pre-order", soon: "Soon" }[p.status];
+  if (p) el.textContent = { buy: L("Order now", "অর্ডার করুন"), preorder: L("Pre-order", "প্রি-অর্ডার"), soon: L("Soon", "শীঘ্রই") }[p.status];
 });
 
 /* ---- Nav ---- */
@@ -46,14 +48,14 @@ onScroll();
 toggle?.addEventListener("click", () => {
   const open = nav.classList.toggle("is-open");
   toggle.setAttribute("aria-expanded", String(open));
-  toggle.textContent = open ? "Close" : "Menu";
+  toggle.textContent = open ? L("Close", "বন্ধ") : L("Menu", "মেনু");
   onScroll();
 });
 document.querySelectorAll(".nav__links a").forEach((a) =>
   a.addEventListener("click", () => {
     nav.classList.remove("is-open");
     toggle?.setAttribute("aria-expanded", "false");
-    if (toggle) toggle.textContent = "Menu";
+    if (toggle) toggle.textContent = L("Menu", "মেনু");
     onScroll();
   })
 );
@@ -152,7 +154,9 @@ if (payCalc) {
   const update = () => {
     const shell = payCalc.querySelector('input[name="payShell"]:checked').value;
     const who = payCalc.querySelector('input[name="payFor"]:checked').value;
-    const msg = `Hi Xenon, I wanna pay first for a ${shell}.\nName: \nPhone: \nIt's for: ${who}`;
+    const msg = BN
+      ? `হাই Xenon, আমি একটা ${shell} আগে পেমেন্ট করে নিতে চাই।\nনাম: \nফোন: \nকার জন্য: ${who === "myself" ? "নিজের জন্য" : "উপহার হিসেবে"}`
+      : `Hi Xenon, I wanna pay first for a ${shell}.\nName: \nPhone: \nIt's for: ${who}`;
     document.getElementById("payWhatsApp").href = "https://wa.me/8801410975319?text=" + encodeURIComponent(msg);
   };
   payCalc.addEventListener("change", update);
