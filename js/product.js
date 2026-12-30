@@ -23,16 +23,18 @@ window.initProduct = (root, getImage) => {
   $$("[data-slides]").forEach(async (box) => {
     const track = $(".zl-slides__track", box);
     const count = track.children.length;
-    const thumbs = $$("[data-go]", box);
+    const dots = $$("[data-go]", box);
     const imgs = $$("img", track);
     const current = () => Math.round(track.scrollLeft / track.clientWidth) || 0;
-    const mark = () => thumbs.forEach((t, i) => t.toggleAttribute("aria-current", i === current()));
+    const mark = () => dots.forEach((t, i) => (i === current() ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current")));
     const go = (i) => track.scrollTo({ left: ((i + count) % count) * track.clientWidth, behavior: still ? "auto" : "smooth" });
-    let timer = null;
-    const stop = () => { clearInterval(timer); timer = null; };
+    /* moves on by itself; after a touch it waits a while, then carries on */
+    let timer = null, wait = null, ready = false;
+    const play = () => { clearInterval(timer); if (ready && !still) timer = setInterval(() => { if (!document.hidden) go(current() + 1); }, 4000); };
+    const stop = () => { clearInterval(timer); clearTimeout(wait); wait = setTimeout(play, 9000); };
     showSlide = (i) => { stop(); go(i); };
     $$("[data-dir]", box).forEach((b) => b.addEventListener("click", () => { stop(); go(current() + Number(b.dataset.dir)); }));
-    thumbs.forEach((t, i) => t.addEventListener("click", () => showSlide(i)));
+    dots.forEach((t, i) => t.addEventListener("click", () => showSlide(i)));
     track.addEventListener("keydown", (e) => {
       if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); stop(); go(current() + (e.key === "ArrowRight" ? 1 : -1)); }
     });
@@ -40,9 +42,8 @@ window.initProduct = (root, getImage) => {
     ["pointerdown", "wheel", "touchstart"].forEach((ev) => track.addEventListener(ev, stop, { passive: true }));
     mark();
     await load(imgs[0]);
-    thumbs.forEach((t) => load($("img", t)));
     await load(imgs[1]);
-    if (!still) timer = setInterval(() => go(current() + 1), 4500);
+    ready = true; play();
     for (const i of imgs.slice(2)) await load(i);
   });
 
@@ -58,17 +59,25 @@ window.initProduct = (root, getImage) => {
     $("[data-price-out]").textContent = taka(price * count);
     $("[data-total-out]").textContent = `+ ${taka(ship)} delivery. You pay ${taka(price * count + ship)} when it arrives.`;
     $$("[data-order]").forEach((a) => { a.href = link(name, count); a.textContent = "Order " + label; });
-    $("[data-end-out]").textContent = `${taka(price * count)}, plus ${taka(ship)} delivery. Pay when it arrives.`;
     $("[data-order-bar]").href = link(name, count);
     $("[data-bar-name]").textContent = count > 1 ? "Both lamps" : name;
     $("[data-bar-price]").textContent = `${taka(price * count)}, pay on delivery`;
+    $$("[data-choose]").forEach((b) => {
+      const mine = b.dataset.choose === pick.id;
+      b.setAttribute("aria-pressed", String(mine));
+      b.dataset.label ??= b.textContent;
+      b.textContent = mine ? "Chosen" : b.dataset.label;
+    });
     return pick;
   };
   buy.addEventListener("change", () => { const p = update(); if (p.dataset.slide) showSlide(Number(p.dataset.slide)); });
-  $$("[data-order-one]").forEach((a) => { a.href = link(a.dataset.orderOne, 1); });
+  /* the shape cards further down set the same choice */
+  $$("[data-choose]").forEach((b) => b.addEventListener("click", () => {
+    const r = $("#" + b.dataset.choose); r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true }));
+  }));
   update();
 
-  /* phone order bar: shows once the main order button has scrolled away */
+  /* order bar: shows once the main order button has scrolled away */
   const bar = $("[data-bar]");
   const seen = new Map();
   const watch = new IntersectionObserver((list) => {
@@ -78,7 +87,7 @@ window.initProduct = (root, getImage) => {
     bar.setAttribute("aria-hidden", String(!show));
     $("a", bar).tabIndex = show ? 0 : -1;
   });
-  [buy, $(".zl-end")].concat(document.querySelector(".footer") || []).forEach((el) => { seen.set(el, true); watch.observe(el); });
+  [buy].concat(document.querySelector(".footer") || []).forEach((el) => { seen.set(el, true); watch.observe(el); });
 
   /* light demo: the lamp's own four buttons */
   const lamp = $("[data-light]");
