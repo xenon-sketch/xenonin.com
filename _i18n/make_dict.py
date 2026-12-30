@@ -174,6 +174,7 @@ T = {
 "Something new from the makers of PikoBot. Get notified when TofuBot drops.": "PikoBot-এর নির্মাতাদের কাছ থেকে নতুন কিছু। TofuBot এলেই সবার আগে জেনে নিন।",
 "A table lamp for your desk setup. Photos and price are on the way.": "আপনার ডেস্ক সেটআপের জন্য একটা টেবিল ল্যাম্প। ছবি আর দাম শীঘ্রই আসছে।",
 "Zen Lamp is coming soon | Xenon Industries": "Zen Lamp শীঘ্রই আসছে | Xenon Industries",
+"Team preview": "টিম প্রিভিউ",
 "clock": "ঘড়ি",
 "A desk clock that looks as good as the rest of your setup. Name, photos and price are on the way.": "এমন একটা ডেস্ক ঘড়ি, যেটা দেখতে আপনার বাকি সেটআপের মতোই সুন্দর। নাম, ছবি আর দাম শীঘ্রই আসছে।",
 "Clock is coming soon | Xenon Industries": "ঘড়ি শীঘ্রই আসছে | Xenon Industries",
