@@ -11,7 +11,7 @@ T = {
 "Shop PikoBot": "PikoBot কিনুন",
 "Menu": "মেনু",
 "বাংলা": SAME, "বাংলায় দেখুন": SAME,
-"Small gadgets for desk setups, designed and built in Bangladesh.": "ডেস্ক সেটআপের জন্য ছোট ছোট গ্যাজেট, ডিজাইন থেকে তৈরি সবই বাংলাদেশে।",
+"Small gadgets for desk setups, from Bangladesh.": "ডেস্ক সেটআপের জন্য ছোট ছোট গ্যাজেট, বাংলাদেশ থেকে।",
 "Products": "প্রোডাক্ট",
 "Help": "সাহায্য",
 "<a>Warranty and support</a>": "<a>ওয়ারেন্টি ও সাপোর্ট</a>",
