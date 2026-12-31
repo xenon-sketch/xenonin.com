@@ -1,6 +1,8 @@
 /* Product page behaviour: photo gallery, light demo, order box, phone order bar.
    All product names, prices and text come from the page's own HTML. */
 window.initProduct = (root, getImage) => {
+  const BN = document.documentElement.lang === "bn";
+  const L = (en, bn) => (BN ? bn : en);
   const phone = matchMedia("(max-width: 760px)");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (s, el = root) => el.querySelector(s);
@@ -49,24 +51,26 @@ window.initProduct = (root, getImage) => {
 
   /* order box: shape, total and WhatsApp message */
   const buy = $("[data-buy]");
-  const taka = (n) => "৳" + n.toLocaleString("en-US");
+  const taka = (n) => "৳" + n.toLocaleString(BN ? "bn-BD-u-nu-beng" : "en-US");
   const price = Number(buy.dataset.price), ship = Number(buy.dataset.ship);
   const link = (name, count) => `https://wa.me/${buy.dataset.wa}?text=` + encodeURIComponent(
-    `Hi Xenon, I want to order ${name}.\nTotal: ${taka(price * count + ship)}, cash on delivery.\nName: \nPhone: \nAddress: `);
+    L(`Hi Xenon, I want to order ${name}.\nTotal: ${taka(price * count + ship)}, cash on delivery.\nName: \nPhone: \nAddress: `,
+      `হাই Xenon, আমি ${name.replace(" and ", " আর ")} অর্ডার করতে চাই।\nমোট: ${taka(price * count + ship)}, ক্যাশ অন ডেলিভারি।\nনাম: \nফোন: \nঠিকানা: `));
   const update = () => {
     const pick = $("input:checked", buy);
     const count = Number(pick.dataset.count), name = pick.value, label = pick.dataset.short || name;
     $("[data-price-out]").textContent = taka(price * count);
-    $("[data-total-out]").textContent = `+ ${taka(ship)} delivery. You pay ${taka(price * count + ship)} when it arrives.`;
-    $$("[data-order]").forEach((a) => { a.href = link(name, count); a.textContent = "Order " + label; });
+    $("[data-total-out]").textContent = L(`+ ${taka(ship)} delivery. You pay ${taka(price * count + ship)} when it arrives.`,
+      `+ ${taka(ship)} ডেলিভারি। হাতে পেয়ে মোট ${taka(price * count + ship)} দেবেন।`);
+    $$("[data-order]").forEach((a) => { a.href = link(name, count); a.textContent = L("Order " + label, (count > 1 ? "দুটোই" : name) + " অর্ডার করুন"); });
     $("[data-order-bar]").href = link(name, count);
-    $("[data-bar-name]").textContent = count > 1 ? "Both lamps" : name;
-    $("[data-bar-price]").textContent = `${taka(price * count)}, pay on delivery`;
+    $("[data-bar-name]").textContent = count > 1 ? L("Both lamps", "দুটো ল্যাম্প") : name;
+    $("[data-bar-price]").textContent = `${taka(price * count)}, ${L("pay on delivery", "হাতে পেয়ে টাকা")}`;
     $$("[data-choose]").forEach((b) => {
       const mine = b.dataset.choose === pick.id;
       b.setAttribute("aria-pressed", String(mine));
       b.dataset.label ??= b.textContent;
-      b.textContent = mine ? "Chosen" : b.dataset.label;
+      b.textContent = mine ? L("Chosen", "বেছে নিয়েছেন") : b.dataset.label;
     });
     return pick;
   };
@@ -93,17 +97,17 @@ window.initProduct = (root, getImage) => {
   const lamp = $("[data-light]");
   const tones = $$("[data-tone]", lamp);
   const words = {
-    warm: ["warm light", "For the end of the day."],
-    mixed: ["mixed light", "Warm and white together."],
-    white: ["white light", "A bit crisper, for when you're still working."],
+    warm: L(["warm light", "For the end of the day."], ["ওয়ার্ম আলো", "দিনশেষে আরাম করার জন্য।"]),
+    mixed: L(["mixed light", "Warm and white together."], ["মিক্স আলো", "ওয়ার্ম আর সাদা একসাথে।"]),
+    white: L(["white light", "A bit crisper, for when you're still working."], ["সাদা আলো", "একটু পরিষ্কার, কাজ করার সময়ের জন্য।"]),
   };
   let t = 0, level = 3, on = false, touched = false;
   const draw = () => {
     lamp.dataset.on = on; lamp.dataset.level = level;
     tones.forEach((i, n) => i.classList.toggle("is-on", n === t));
     const w = words[tones[t].dataset.tone];
-    $("[data-now]").textContent = on ? w[0] : "lights off";
-    $("[data-now-sub]").textContent = !on ? "Press on / off to bring it back." : level === 0 ? "As low as it goes." : w[1];
+    $("[data-now]").textContent = on ? w[0] : L("lights off", "আলো নেভানো");
+    $("[data-now-sub]").textContent = !on ? L("Press on / off to bring it back.", "জ্বালাতে অন / অফ চাপুন।") : level === 0 ? L("As low as it goes.", "এটাই সবচেয়ে কম আলো।") : w[1];
   };
   $$("[data-press]").forEach((b) => b.addEventListener("click", () => {
     touched = true;

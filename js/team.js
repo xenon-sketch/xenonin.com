@@ -39,7 +39,7 @@
     const css = document.createElement("style");
     css.textContent = page.css;
     document.head.append(css);
-    const next = new DOMParser().parseFromString(page.main, "text/html").querySelector("main");
+    const next = new DOMParser().parseFromString((bn && page.main_bn) || page.main, "text/html").querySelector("main");
     const main = document.getElementById("main");
     // keep the same hero element, because the menu bar follows it
     const hero = main.querySelector(".hero"), newHero = next.querySelector(".hero");
@@ -49,11 +49,10 @@
     newHero.remove();
     main.append(...next.childNodes);
     main.className = next.className;
-    main.lang = "en";
 
     const note = document.createElement("div");
     note.className = "tm-note";
-    note.innerHTML = `<p><strong>Team preview.</strong> Customers still see the coming soon page.</p><button type="button">Close preview</button>`;
+    note.innerHTML = `${T("<p><strong>Team preview.</strong> Customers still see the coming soon page.</p>", "<p><strong>টিম প্রিভিউ।</strong> কাস্টমাররা এখনো \"শীঘ্রই আসছে\" পেজটাই দেখছে।</p>")}<button type="button">${T("Close preview", "প্রিভিউ বন্ধ করুন")}</button>`;
     note.querySelector("button").addEventListener("click", () => { saved.set(null); location.href = location.pathname; });
     document.body.prepend(note);
     document.title = "Zen Lamp (team preview) | Xenon Industries";
