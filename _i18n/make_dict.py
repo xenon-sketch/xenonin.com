@@ -164,7 +164,7 @@ T = {
 "<strong>--</strong><span>hours</span>": "<strong>--</strong><span>ঘণ্টা</span>",
 "<strong>--</strong><span>minutes</span>": "<strong>--</strong><span>মিনিট</span>",
 "<strong>--</strong><span>seconds</span>": "<strong>--</strong><span>সেকেন্ড</span>",
-"TofuBot launches in January 2027.": "TofuBot আসছে জানুয়ারি ২০২৭-এ।",
+"TofuBot launches on 20 January 2027.": "TofuBot আসছে ২০ জানুয়ারি ২০২৭-এ।",
 "Send to a TofuBot": "TofuBot-এ মেসেজ পাঠান",
 "be first<br/>in line.": "সবার আগে<br/>জানুন।",
 "<a><span>WhatsApp</span><span>01410-975319</span></a> <a><span>Instagram</span><span>@xenon.industries</span></a>": SAME,
