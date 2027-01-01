@@ -5,7 +5,7 @@ T = {
 # ---- shared: nav, footer ----
 "Skip to content": "মূল অংশে যান",
 "<a>PikoBot</a>": SAME, "<a>TofuBot</a>": SAME, "<a>Zen Lamp</a>": SAME,
-"<a>Clock</a>": "<a>ঘড়ি</a>",
+"<a>Zen Clock</a>": SAME,
 "<a>About</a>": "<a>আমাদের কথা</a>",
 "<a>Contact</a>": "<a>যোগাযোগ</a>",
 "Shop PikoBot": "PikoBot কিনুন",
@@ -30,7 +30,7 @@ T = {
 "<span>PikoBot</span><span>Pre-order</span>": "<span>PikoBot</span><span>প্রি-অর্ডার</span>",
 "<span>TofuBot</span><span>Soon</span>": "<span>TofuBot</span><span>শীঘ্রই</span>",
 "<span>Zen Lamp</span><span>Soon</span>": "<span>Zen Lamp</span><span>শীঘ্রই</span>",
-"<span>Clock</span><span>Soon</span>": "<span>ঘড়ি</span><span>শীঘ্রই</span>",
+"<span>Zen Clock</span><span>Soon</span>": "<span>Zen Clock</span><span>শীঘ্রই</span>",
 "pikobot": SAME,
 "A palm-sized robot that pulls faces, shows short messages and runs your focus timer. Three shells, ৳1,900 each, free delivery all over Bangladesh, cash on delivery. Winner at the Bangladesh ICT & Innovation Awards 2026.":
  "হাতের তালুর সমান ছোট্ট একটা রোবট। নানা রকম মুখভঙ্গি করে, ছোট ছোট মেসেজ দেখায়, আর আপনার ফোকাস টাইমার চালায়। তিন রঙের শেল, প্রতিটা ৳১,৯০০, সারা বাংলাদেশে ফ্রি ডেলিভারি, ক্যাশ অন ডেলিভারি। বাংলাদেশ আইসিটি অ্যান্ড ইনোভেশন অ্যাওয়ার্ড ২০২৬-এ বিজয়ী।",
@@ -54,13 +54,13 @@ T = {
 "10–12 days from when you place your pre-order.": "প্রি-অর্ডার করার দিন থেকে ১০–১২ দিন।",
 "Is there a warranty?": "ওয়ারেন্টি আছে?",
 "Yes. PikoBot has a 6-month warranty against manufacturing defects and functional issues. Approved claims get a new replacement unit and we cover the delivery. <a>Read the warranty terms</a>.": "আছে। তৈরির ত্রুটি বা ঠিকমতো কাজ না করার সমস্যায় PikoBot-এ ৬ মাসের ওয়ারেন্টি। ক্লেইম অনুমোদন হলে নতুন একটা ইউনিট দিয়ে দিই, ডেলিভারির খরচও আমাদের। <a>ওয়ারেন্টির শর্তগুলো পড়ুন</a>।",
-"When are TofuBot, Zen Lamp and the clock coming?": "TofuBot, Zen Lamp আর ঘড়িটা কবে আসছে?",
+"When are TofuBot, Zen Lamp and Zen Clock coming?": "TofuBot, Zen Lamp আর Zen Clock কবে আসছে?",
 "Soon. Follow us on Instagram to hear first when they drop.": "শীঘ্রই। কবে আসছে সবার আগে জানতে Instagram-এ আমাদের ফলো করুন।",
 "Who is Xenon Industries?": "Xenon Industries কারা?",
 "A bootstrapped startup founded in 2024 by a team of students, working out of the FabLab at Daffodil International University. <a>Meet the team</a>.": "২০২৪ সালে একদল শিক্ষার্থীর হাতে শুরু হওয়া, নিজেদের টাকায় চলা একটা স্টার্টআপ। আমরা কাজ করি ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটির FabLab থেকে। <a>টিমের সাথে পরিচিত হোন</a>।",
 "An orange PikoBot Classic smiling on his white stand": "সাদা স্ট্যান্ডে বসে হাসছে কমলা রঙের PikoBot Classic",
 "Xenon Industries | Desk gadgets made in Bangladesh, home of PikoBot": "Xenon Industries | বাংলাদেশে তৈরি ডেস্ক গ্যাজেট, PikoBot-এর ঘর",
-"Xenon Industries makes desk gadgets in Bangladesh. Meet PikoBot, the award-winning desk robot, ৳1,900 with cash on delivery. TofuBot, Zen Lamp and a clock are coming.": "Xenon Industries বাংলাদেশে ডেস্ক গ্যাজেট বানায়। দেখুন পুরস্কারজয়ী ডেস্ক রোবট PikoBot, দাম ৳১,৯০০, ক্যাশ অন ডেলিভারি। আসছে TofuBot, Zen Lamp আর একটা ঘড়ি।",
+"Xenon Industries makes desk gadgets in Bangladesh. Meet PikoBot, the award-winning desk robot, ৳1,900 with cash on delivery. TofuBot, Zen Lamp and Zen Clock are coming.": "Xenon Industries বাংলাদেশে ডেস্ক গ্যাজেট বানায়। দেখুন পুরস্কারজয়ী ডেস্ক রোবট PikoBot, দাম ৳১,৯০০, ক্যাশ অন ডেলিভারি। আসছে TofuBot, Zen Lamp আর Zen Clock।",
 
 # ---- pikobot ----
 "PikoBot is a palm-sized robot that lives on your desk. He pulls faces, shows you short messages and keeps your study or work sessions on track. Plug him in and he wakes up.":
@@ -71,7 +71,7 @@ T = {
 "One minute on a real desk: what he does, how he reacts, and the shells and add-ons. Jump to a part:": "সত্যিকারের ডেস্কে এক মিনিট: কী কী করে, কীভাবে সাড়া দেয়, আর শেল ও অ্যাড-অনগুলো। যেকোনো অংশে চলে যান:",
 "<span>0:04</span>Desk companion": "<span>0:04</span>ডেস্কের সঙ্গী",
 "<span>0:09</span>Pomodoro timer": "<span>0:09</span>পোমোডোরো টাইমার",
-"<span>0:18</span>Clock and weather": "<span>0:18</span>ঘড়ি আর আবহাওয়া",
+"<span>0:18</span>Clock and weather": "<span>0:18</span>ক্লক আর আবহাওয়া",
 "<span>0:22</span>Personality": "<span>0:22</span>স্বভাব",
 "<span>0:30</span>Messages": "<span>0:30</span>মেসেজ",
 "<span>0:46</span>Shells": "<span>0:46</span>শেল",
@@ -175,9 +175,9 @@ T = {
 "A table lamp for your desk setup. Photos and price are on the way.": "আপনার ডেস্ক সেটআপের জন্য একটা টেবিল ল্যাম্প। ছবি আর দাম শীঘ্রই আসছে।",
 "Zen Lamp is coming soon | Xenon Industries": "Zen Lamp শীঘ্রই আসছে | Xenon Industries",
 "Team preview": "টিম প্রিভিউ",
-"clock": "ঘড়ি",
-"A desk clock that looks as good as the rest of your setup. Name, photos and price are on the way.": "এমন একটা ডেস্ক ঘড়ি, যেটা দেখতে আপনার বাকি সেটআপের মতোই সুন্দর। নাম, ছবি আর দাম শীঘ্রই আসছে।",
-"Clock is coming soon | Xenon Industries": "ঘড়ি শীঘ্রই আসছে | Xenon Industries",
+"zen clock": SAME,
+"A desk clock that looks as good as the rest of your setup. Photos and price are on the way.": "এমন একটা ডেস্ক ক্লক, যেটা দেখতে আপনার বাকি সেটআপের মতোই সুন্দর। ছবি আর দাম শীঘ্রই আসছে।",
+"Zen Clock is coming soon | Xenon Industries": "Zen Clock শীঘ্রই আসছে | Xenon Industries",
 
 # ---- about ----
 "we're<br/>xenon.": "আমরাই<br/>xenon.",
@@ -189,7 +189,7 @@ T = {
 "Today we're a team of six, all bachelor students. We work out of the FabLab, also called the Innovation Lab, at Daffodil International University, which supports us with the space.": "এখন আমরা ছয়জনের টিম, সবাই স্নাতকের শিক্ষার্থী। কাজ করি ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটির FabLab থেকে, যেটাকে ইনোভেশন ল্যাবও বলে। কাজের জায়গাটা দিয়ে ইউনিভার্সিটিই আমাদের পাশে আছে।",
 "<span>2024</span><span>Xenon Industries is founded by Tasnimul and Mahfuzur</span>": "<span>২০২৪</span><span>তাসনিমুল আর মাহফুজুরের হাতে Xenon Industries-এর শুরু</span>",
 "<span>2026</span><span>PikoBot wins at the Bangladesh ICT & Innovation Awards</span>": "<span>২০২৬</span><span>বাংলাদেশ আইসিটি অ্যান্ড ইনোভেশন অ্যাওয়ার্ডে PikoBot-এর জয়</span>",
-"<span>Next</span><span>TofuBot, Zen Lamp and a new clock</span>": "<span>এরপর</span><span>TofuBot, Zen Lamp আর নতুন একটা ঘড়ি</span>",
+"<span>Next</span><span>TofuBot, Zen Lamp and Zen Clock</span>": "<span>এরপর</span><span>TofuBot, Zen Lamp আর Zen Clock</span>",
 "pikobot won.": "pikobot জিতেছে।",
 "PikoBot won at the Bangladesh ICT & Innovation Awards 2026.": "বাংলাদেশ আইসিটি অ্যান্ড ইনোভেশন অ্যাওয়ার্ড ২০২৬-এ জিতেছে PikoBot।",
 "<a>Meet PikoBot</a>": "<a>PikoBot-কে দেখুন</a>",
